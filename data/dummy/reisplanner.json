@@ -1,0 +1,1606 @@
+{
+  "meta": {
+    "name": "Drechtsteden reisplanner - dummy dataset",
+    "version": "0.2",
+    "region": "Drechtsteden",
+    "disclaimer": "DUMMY DATA. Lijnnummers, vertrektijden, aantallen deelfietsen, aantallen werknemers en de meeste coördinaten zijn verzonnen of bij benadering. P+R-locaties en looproutes komen uit pr_locations.csv en pr_station_connections_all.csv.",
+    "units": {
+      "duration": "minuten",
+      "distance": "km (m bij looproutes)",
+      "coordinates": "WGS84 (lat/lon)"
+    },
+    "categories": [
+      "trein",
+      "waterbus",
+      "pr",
+      "bus_deelfiets",
+      "trein_deelfiets",
+      "pr_deelfiets",
+      "bus"
+    ],
+    "bike_availability_note": "Aantallen deelfietsen zijn een vaste momentopname (dummy). In de echte app komen die live uit een deelfiets-API.",
+    "pr_scope_note": "Uit de CSV zijn alleen P+R-locaties binnen Drechtsteden gebruikt: Sliedrecht Westzijde, Sliedrecht Oostzijde en Hardinxveld-Giessendam. Kralingse Zoom ligt in Rotterdam en is alleen bestemming van de P+R-bustrajecten."
+  },
+  "locations": [
+    {
+      "id": "DRT-CS",
+      "name": "Dordrecht Centraal",
+      "municipality": "Dordrecht",
+      "lat": 51.8077,
+      "lon": 4.6692,
+      "types": [
+        "trein",
+        "bus",
+        "ov_hotspot"
+      ]
+    },
+    {
+      "id": "DRT-SW",
+      "name": "Dordrecht Stadswerven (Waterbus)",
+      "municipality": "Dordrecht",
+      "lat": 51.813,
+      "lon": 4.665,
+      "types": [
+        "waterbus"
+      ]
+    },
+    {
+      "id": "DRT-STB",
+      "name": "Dordrecht Sterrenburg",
+      "municipality": "Dordrecht",
+      "lat": 51.799,
+      "lon": 4.701,
+      "types": [
+        "bus"
+      ]
+    },
+    {
+      "id": "ZWD-ST",
+      "name": "Zwijndrecht station",
+      "municipality": "Zwijndrecht",
+      "lat": 51.8228,
+      "lon": 4.6361,
+      "types": [
+        "trein",
+        "bus",
+        "ov_hotspot"
+      ]
+    },
+    {
+      "id": "ZWD-DEV",
+      "name": "Zwijndrecht Develpark (Waterbus)",
+      "municipality": "Zwijndrecht",
+      "lat": 51.819,
+      "lon": 4.648,
+      "types": [
+        "waterbus",
+        "werklocatie"
+      ],
+      "employees_estimate": 2000,
+      "employer_note": "Bedrijvenlocatie met meerdere bedrijven (indicatief)"
+    },
+    {
+      "id": "SLD-ST",
+      "name": "Sliedrecht station",
+      "municipality": "Sliedrecht",
+      "lat": 51.8294757,
+      "lon": 4.7781998,
+      "types": [
+        "trein",
+        "bus",
+        "ov_hotspot"
+      ],
+      "source": "pr_station_connections_all.csv (stoparea:17957)"
+    },
+    {
+      "id": "HAR-ST",
+      "name": "Hardinxveld-Giessendam station",
+      "municipality": "Hardinxveld-Giessendam",
+      "lat": 51.8304669,
+      "lon": 4.8359182,
+      "types": [
+        "trein"
+      ],
+      "source": "pr_station_connections_all.csv (stoparea:18046)"
+    },
+    {
+      "id": "PPD-BS",
+      "name": "Papendrecht busstation",
+      "municipality": "Papendrecht",
+      "lat": 51.833,
+      "lon": 4.693,
+      "types": [
+        "bus",
+        "waterbus",
+        "ov_hotspot"
+      ]
+    },
+    {
+      "id": "ALB-COR",
+      "name": "Alblasserdam Cortgene",
+      "municipality": "Alblasserdam",
+      "lat": 51.865,
+      "lon": 4.66,
+      "types": [
+        "bus",
+        "waterbus"
+      ]
+    },
+    {
+      "id": "KDK",
+      "name": "Kinderdijk (Waterbus)",
+      "municipality": "Molenlanden",
+      "lat": 51.883,
+      "lon": 4.64,
+      "types": [
+        "waterbus"
+      ]
+    },
+    {
+      "id": "HIA-ST",
+      "name": "Hendrik-Ido-Ambacht centrum",
+      "municipality": "Hendrik-Ido-Ambacht",
+      "lat": 51.842,
+      "lon": 4.636,
+      "types": [
+        "bus"
+      ]
+    },
+    {
+      "id": "W-ASZ",
+      "name": "Albert Schweitzer ziekenhuis",
+      "municipality": "Dordrecht",
+      "lat": 51.789,
+      "lon": 4.696,
+      "types": [
+        "werklocatie"
+      ],
+      "employees_estimate": 4000,
+      "employer_note": "Grootste ziekenhuis van de regio (indicatief aantal)"
+    },
+    {
+      "id": "W-STADSKANTOOR",
+      "name": "Stadskantoor Dordrecht (Spuiboulevard)",
+      "municipality": "Dordrecht",
+      "lat": 51.811,
+      "lon": 4.676,
+      "types": [
+        "werklocatie"
+      ],
+      "employees_estimate": 900,
+      "employer_note": "Gemeentelijke organisatie en overige kantoren (indicatief)"
+    },
+    {
+      "id": "DRT-KOOR",
+      "name": "Kantoorlocatie Stadswerven",
+      "municipality": "Dordrecht",
+      "lat": 51.812,
+      "lon": 4.662,
+      "types": [
+        "werklocatie"
+      ],
+      "employees_estimate": 1200,
+      "employer_note": "Kantoren en bedrijven aan de Stadswerven (indicatief)"
+    },
+    {
+      "id": "DRT-KIL",
+      "name": "Bedrijventerrein Dordtse Kil",
+      "municipality": "Dordrecht",
+      "lat": 51.803,
+      "lon": 4.73,
+      "types": [
+        "werklocatie"
+      ],
+      "employees_estimate": 6000,
+      "employer_note": "Groot industrie- en bedrijventerrein (indicatief)"
+    },
+    {
+      "id": "W-BOSKALIS",
+      "name": "Boskalis hoofdkantoor",
+      "municipality": "Papendrecht",
+      "lat": 51.835,
+      "lon": 4.7,
+      "types": [
+        "werklocatie"
+      ],
+      "employees_estimate": 1500,
+      "employer_note": "Hoofdkantoor baggeraar en maritieme dienstverlener (indicatief)"
+    },
+    {
+      "id": "SLD-BAAN",
+      "name": "Bedrijventerrein Baanhoek",
+      "municipality": "Sliedrecht",
+      "lat": 51.815,
+      "lon": 4.79,
+      "types": [
+        "werklocatie"
+      ],
+      "employees_estimate": 3500,
+      "employer_note": "Industrieel bedrijventerrein (indicatief)"
+    },
+    {
+      "id": "PR-SLD-W",
+      "name": "P+R Station Sliedrecht Westzijde",
+      "municipality": "Sliedrecht",
+      "lat": 51.829803641,
+      "lon": 4.775911682,
+      "types": [
+        "pr"
+      ],
+      "source_pr_id": "610:610_PRSLD",
+      "pr_id": "610:610_PRSLD:1f976c293071",
+      "nearest_station": "SLD-ST"
+    },
+    {
+      "id": "PR-SLD-O",
+      "name": "P+R Station Sliedrecht Oostzijde",
+      "municipality": "Sliedrecht",
+      "lat": 51.829056591,
+      "lon": 4.779666172,
+      "types": [
+        "pr"
+      ],
+      "source_pr_id": "610:610_PRSLI",
+      "pr_id": "610:610_PRSLI:65cfbb0a4a8c",
+      "nearest_station": "SLD-ST"
+    },
+    {
+      "id": "PR-HAR",
+      "name": "P+R Hardinxveld-Giessendam",
+      "municipality": "Hardinxveld-Giessendam",
+      "lat": 51.830131176,
+      "lon": 4.833658121,
+      "types": [
+        "pr"
+      ],
+      "source_pr_id": "523:523_PRHAR",
+      "pr_id": "523:523_PRHAR:25222a143af2",
+      "nearest_station": "HAR-ST"
+    },
+    {
+      "id": "PR-KZ",
+      "name": "P+R Kralingse Zoom",
+      "municipality": "Rotterdam",
+      "lat": 51.9385,
+      "lon": 4.53,
+      "types": [
+        "pr",
+        "metro"
+      ]
+    }
+  ],
+  "bike_hubs": [
+    {
+      "id": "HUB-DRT-CS",
+      "location_id": "DRT-CS",
+      "name": "Deelfietsen Dordrecht Centraal",
+      "bikes_available": 24,
+      "capacity": 40,
+      "ebikes": 10
+    },
+    {
+      "id": "HUB-ZWD-ST",
+      "location_id": "ZWD-ST",
+      "name": "Deelfietsen Zwijndrecht station",
+      "bikes_available": 12,
+      "capacity": 20,
+      "ebikes": 5
+    },
+    {
+      "id": "HUB-SLD-ST",
+      "location_id": "SLD-ST",
+      "name": "Deelfietsen Sliedrecht station",
+      "bikes_available": 9,
+      "capacity": 16,
+      "ebikes": 3
+    },
+    {
+      "id": "HUB-HAR-ST",
+      "location_id": "HAR-ST",
+      "name": "Deelfietsen Hardinxveld-Giessendam station",
+      "bikes_available": 4,
+      "capacity": 8,
+      "ebikes": 1
+    },
+    {
+      "id": "HUB-PPD-BS",
+      "location_id": "PPD-BS",
+      "name": "Deelfietsen Papendrecht busstation",
+      "bikes_available": 8,
+      "capacity": 14,
+      "ebikes": 4
+    },
+    {
+      "id": "HUB-ALB-COR",
+      "location_id": "ALB-COR",
+      "name": "Deelfietsen Alblasserdam Cortgene",
+      "bikes_available": 6,
+      "capacity": 12,
+      "ebikes": 2
+    },
+    {
+      "id": "HUB-HIA-ST",
+      "location_id": "HIA-ST",
+      "name": "Deelfietsen H.I. Ambacht centrum",
+      "bikes_available": 5,
+      "capacity": 10,
+      "ebikes": 2
+    },
+    {
+      "id": "HUB-DRT-SW",
+      "location_id": "DRT-SW",
+      "name": "Deelfietsen Dordrecht Stadswerven",
+      "bikes_available": 7,
+      "capacity": 12,
+      "ebikes": 3
+    },
+    {
+      "id": "HUB-DRT-STB",
+      "location_id": "DRT-STB",
+      "name": "Deelfietsen Dordrecht Sterrenburg",
+      "bikes_available": 4,
+      "capacity": 10,
+      "ebikes": 1
+    }
+  ],
+  "routes": [
+    {
+      "id": "TR-1",
+      "category": "trein",
+      "title": "Dordrecht Centraal → Zwijndrecht",
+      "from": "DRT-CS",
+      "to": "ZWD-ST",
+      "legs": [
+        {
+          "mode": "trein",
+          "from": "DRT-CS",
+          "to": "ZWD-ST",
+          "duration_min": 6,
+          "line": "Sprinter (Merwede-Lingelijn)"
+        }
+      ],
+      "total_duration_min": 6,
+      "avg_duration_min": 6,
+      "duration_range_min": [
+        5,
+        8
+      ],
+      "frequency_per_hour": 2,
+      "sample_departures": [
+        "07:12",
+        "07:42",
+        "08:12",
+        "08:42",
+        "09:12"
+      ]
+    },
+    {
+      "id": "TR-2",
+      "category": "trein",
+      "title": "Dordrecht Centraal → Sliedrecht",
+      "from": "DRT-CS",
+      "to": "SLD-ST",
+      "legs": [
+        {
+          "mode": "trein",
+          "from": "DRT-CS",
+          "to": "SLD-ST",
+          "duration_min": 13,
+          "line": "Sprinter (Merwede-Lingelijn)",
+          "via": [
+            "ZWD-ST"
+          ]
+        }
+      ],
+      "total_duration_min": 13,
+      "avg_duration_min": 13,
+      "duration_range_min": [
+        12,
+        16
+      ],
+      "frequency_per_hour": 2,
+      "sample_departures": [
+        "07:12",
+        "07:42",
+        "08:12",
+        "08:42",
+        "09:12"
+      ]
+    },
+    {
+      "id": "WB-1",
+      "category": "waterbus",
+      "title": "Dordrecht → Alblasserdam",
+      "from": "DRT-SW",
+      "to": "ALB-COR",
+      "legs": [
+        {
+          "mode": "waterbus",
+          "from": "DRT-SW",
+          "to": "ALB-COR",
+          "duration_min": 24,
+          "line": "Waterbus F1 (dummy)"
+        }
+      ],
+      "total_duration_min": 24,
+      "avg_duration_min": 24,
+      "duration_range_min": [
+        22,
+        28
+      ],
+      "frequency_per_hour": 2,
+      "sample_departures": [
+        "07:30",
+        "08:00",
+        "08:30",
+        "09:00"
+      ]
+    },
+    {
+      "id": "WB-2",
+      "category": "waterbus",
+      "title": "Dordrecht → Kinderdijk",
+      "from": "DRT-SW",
+      "to": "KDK",
+      "legs": [
+        {
+          "mode": "waterbus",
+          "from": "DRT-SW",
+          "to": "KDK",
+          "duration_min": 32,
+          "line": "Waterbus F2 (dummy)",
+          "via": [
+            "ALB-COR"
+          ]
+        }
+      ],
+      "total_duration_min": 32,
+      "avg_duration_min": 32,
+      "duration_range_min": [
+        29,
+        36
+      ],
+      "frequency_per_hour": 2,
+      "sample_departures": [
+        "07:30",
+        "08:00",
+        "08:30",
+        "09:00"
+      ],
+      "note": "Toeristische route, ook in het weekend drukker."
+    },
+    {
+      "id": "WB-3",
+      "category": "waterbus",
+      "title": "Dordrecht → Zwijndrecht Develpark",
+      "from": "DRT-SW",
+      "to": "ZWD-DEV",
+      "legs": [
+        {
+          "mode": "waterbus",
+          "from": "DRT-SW",
+          "to": "ZWD-DEV",
+          "duration_min": 10,
+          "line": "Waterbus F3 (dummy)"
+        }
+      ],
+      "total_duration_min": 10,
+      "avg_duration_min": 10,
+      "duration_range_min": [
+        9,
+        13
+      ],
+      "frequency_per_hour": 4,
+      "sample_departures": [
+        "07:10",
+        "07:25",
+        "07:40",
+        "07:55"
+      ]
+    },
+    {
+      "id": "WB-4",
+      "category": "waterbus",
+      "title": "Papendrecht → Dordrecht",
+      "from": "PPD-BS",
+      "to": "DRT-SW",
+      "legs": [
+        {
+          "mode": "waterbus",
+          "from": "PPD-BS",
+          "to": "DRT-SW",
+          "duration_min": 13,
+          "line": "Waterbus F4 (dummy)"
+        }
+      ],
+      "total_duration_min": 13,
+      "avg_duration_min": 13,
+      "duration_range_min": [
+        11,
+        16
+      ],
+      "frequency_per_hour": 2,
+      "sample_departures": [
+        "07:20",
+        "07:50",
+        "08:20",
+        "08:50"
+      ]
+    },
+    {
+      "id": "PR-1",
+      "category": "pr",
+      "title": "Dordrecht Centraal → P+R Kralingse Zoom",
+      "from": "DRT-CS",
+      "to": "PR-KZ",
+      "legs": [
+        {
+          "mode": "bus",
+          "from": "DRT-CS",
+          "to": "PR-KZ",
+          "duration_min": 42,
+          "line": "Lijn P1 (dummy)"
+        }
+      ],
+      "total_duration_min": 42,
+      "avg_duration_min": 42,
+      "duration_range_min": [
+        38,
+        55
+      ],
+      "frequency_per_hour": 3,
+      "sample_departures": [
+        "07:05",
+        "07:25",
+        "07:45",
+        "08:05"
+      ],
+      "note": "Bij spits tot 55 min. Daarna metro naar Rotterdam Centrum ca. 12 min."
+    },
+    {
+      "id": "PR-2",
+      "category": "pr",
+      "title": "Zwijndrecht station → P+R Kralingse Zoom",
+      "from": "ZWD-ST",
+      "to": "PR-KZ",
+      "legs": [
+        {
+          "mode": "bus",
+          "from": "ZWD-ST",
+          "to": "PR-KZ",
+          "duration_min": 27,
+          "line": "Lijn P1 (dummy)"
+        }
+      ],
+      "total_duration_min": 27,
+      "avg_duration_min": 27,
+      "duration_range_min": [
+        24,
+        38
+      ],
+      "frequency_per_hour": 3,
+      "sample_departures": [
+        "07:20",
+        "07:40",
+        "08:00",
+        "08:20"
+      ],
+      "note": "Bij spits tot 38 min. Daarna metro naar Rotterdam Centrum ca. 12 min."
+    },
+    {
+      "id": "MM-1",
+      "category": "bus_deelfiets",
+      "title": "Zwijndrecht → Albert Schweitzer ziekenhuis",
+      "from": "ZWD-ST",
+      "to": "W-ASZ",
+      "legs": [
+        {
+          "mode": "bus",
+          "from": "ZWD-ST",
+          "to": "DRT-CS",
+          "duration_min": 14,
+          "line": "Lijn 20 (dummy)"
+        },
+        {
+          "mode": "overstap",
+          "from": "DRT-CS",
+          "to": "HUB-DRT-CS",
+          "duration_min": 3,
+          "note": "Deelfiets pakken"
+        },
+        {
+          "mode": "deelfiets",
+          "from": "DRT-CS",
+          "to": "W-ASZ",
+          "duration_min": 12,
+          "bike_hub": "HUB-DRT-CS",
+          "distance_km": 3.1,
+          "bikes_at_pickup": {
+            "hub_id": "HUB-DRT-CS",
+            "hub_name": "Deelfietsen Dordrecht Centraal",
+            "bikes_available": 24,
+            "ebikes_available": 10,
+            "capacity": 40
+          }
+        }
+      ],
+      "total_duration_min": 29,
+      "avg_duration_min": 30,
+      "duration_range_min": [
+        27,
+        37
+      ],
+      "frequency_per_hour": 4,
+      "sample_departures": [
+        "07:15",
+        "07:30",
+        "07:45"
+      ],
+      "note": "Woon-werkroute voor ziekenhuispersoneel.",
+      "bike_availability": [
+        {
+          "hub_id": "HUB-DRT-CS",
+          "hub_name": "Deelfietsen Dordrecht Centraal",
+          "bikes_available": 24,
+          "ebikes_available": 10,
+          "capacity": 40
+        }
+      ]
+    },
+    {
+      "id": "MM-2",
+      "category": "bus_deelfiets",
+      "title": "Sliedrecht → Boskalis hoofdkantoor (Papendrecht)",
+      "from": "SLD-ST",
+      "to": "W-BOSKALIS",
+      "legs": [
+        {
+          "mode": "bus",
+          "from": "SLD-ST",
+          "to": "PPD-BS",
+          "duration_min": 12,
+          "line": "Lijn 11 (dummy)"
+        },
+        {
+          "mode": "overstap",
+          "from": "PPD-BS",
+          "to": "HUB-PPD-BS",
+          "duration_min": 2,
+          "note": "Deelfiets pakken"
+        },
+        {
+          "mode": "deelfiets",
+          "from": "PPD-BS",
+          "to": "W-BOSKALIS",
+          "duration_min": 6,
+          "bike_hub": "HUB-PPD-BS",
+          "distance_km": 1.6,
+          "bikes_at_pickup": {
+            "hub_id": "HUB-PPD-BS",
+            "hub_name": "Deelfietsen Papendrecht busstation",
+            "bikes_available": 8,
+            "ebikes_available": 4,
+            "capacity": 14
+          }
+        }
+      ],
+      "total_duration_min": 20,
+      "avg_duration_min": 20,
+      "duration_range_min": [
+        18,
+        25
+      ],
+      "frequency_per_hour": 3,
+      "sample_departures": [
+        "07:10",
+        "07:30",
+        "07:50"
+      ],
+      "bike_availability": [
+        {
+          "hub_id": "HUB-PPD-BS",
+          "hub_name": "Deelfietsen Papendrecht busstation",
+          "bikes_available": 8,
+          "ebikes_available": 4,
+          "capacity": 14
+        }
+      ]
+    },
+    {
+      "id": "MM-3",
+      "category": "bus_deelfiets",
+      "title": "Alblasserdam → Bedrijvenlocatie Develpark (Zwijndrecht)",
+      "from": "ALB-COR",
+      "to": "ZWD-DEV",
+      "legs": [
+        {
+          "mode": "bus",
+          "from": "ALB-COR",
+          "to": "ZWD-ST",
+          "duration_min": 15,
+          "line": "Lijn 18 (dummy)"
+        },
+        {
+          "mode": "overstap",
+          "from": "ZWD-ST",
+          "to": "HUB-ZWD-ST",
+          "duration_min": 2,
+          "note": "Deelfiets pakken"
+        },
+        {
+          "mode": "deelfiets",
+          "from": "ZWD-ST",
+          "to": "ZWD-DEV",
+          "duration_min": 7,
+          "bike_hub": "HUB-ZWD-ST",
+          "distance_km": 1.8,
+          "bikes_at_pickup": {
+            "hub_id": "HUB-ZWD-ST",
+            "hub_name": "Deelfietsen Zwijndrecht station",
+            "bikes_available": 12,
+            "ebikes_available": 5,
+            "capacity": 20
+          }
+        }
+      ],
+      "total_duration_min": 24,
+      "avg_duration_min": 24,
+      "duration_range_min": [
+        22,
+        30
+      ],
+      "frequency_per_hour": 3,
+      "sample_departures": [
+        "07:05",
+        "07:25",
+        "07:45"
+      ],
+      "bike_availability": [
+        {
+          "hub_id": "HUB-ZWD-ST",
+          "hub_name": "Deelfietsen Zwijndrecht station",
+          "bikes_available": 12,
+          "ebikes_available": 5,
+          "capacity": 20
+        }
+      ]
+    },
+    {
+      "id": "MM-4",
+      "category": "bus_deelfiets",
+      "title": "Dordrecht Sterrenburg → Stadskantoor Dordrecht",
+      "from": "DRT-STB",
+      "to": "W-STADSKANTOOR",
+      "legs": [
+        {
+          "mode": "bus",
+          "from": "DRT-STB",
+          "to": "DRT-CS",
+          "duration_min": 10,
+          "line": "Lijn 1 (dummy)"
+        },
+        {
+          "mode": "overstap",
+          "from": "DRT-CS",
+          "to": "HUB-DRT-CS",
+          "duration_min": 2,
+          "note": "Deelfiets pakken"
+        },
+        {
+          "mode": "deelfiets",
+          "from": "DRT-CS",
+          "to": "W-STADSKANTOOR",
+          "duration_min": 5,
+          "bike_hub": "HUB-DRT-CS",
+          "distance_km": 1.1,
+          "bikes_at_pickup": {
+            "hub_id": "HUB-DRT-CS",
+            "hub_name": "Deelfietsen Dordrecht Centraal",
+            "bikes_available": 24,
+            "ebikes_available": 10,
+            "capacity": 40
+          }
+        }
+      ],
+      "total_duration_min": 17,
+      "avg_duration_min": 17,
+      "duration_range_min": [
+        15,
+        22
+      ],
+      "frequency_per_hour": 6,
+      "sample_departures": [
+        "07:00",
+        "07:10",
+        "07:20",
+        "07:30"
+      ],
+      "bike_availability": [
+        {
+          "hub_id": "HUB-DRT-CS",
+          "hub_name": "Deelfietsen Dordrecht Centraal",
+          "bikes_available": 24,
+          "ebikes_available": 10,
+          "capacity": 40
+        }
+      ]
+    },
+    {
+      "id": "BS-1",
+      "category": "bus",
+      "title": "Dordrecht Centraal → Zwijndrecht station",
+      "from": "DRT-CS",
+      "to": "ZWD-ST",
+      "legs": [
+        {
+          "mode": "bus",
+          "from": "DRT-CS",
+          "to": "ZWD-ST",
+          "duration_min": 18,
+          "line": "Lijn 20 (dummy)"
+        }
+      ],
+      "total_duration_min": 18,
+      "avg_duration_min": 18,
+      "duration_range_min": [
+        15,
+        24
+      ],
+      "frequency_per_hour": 4,
+      "sample_departures": [
+        "07:00",
+        "07:15",
+        "07:30",
+        "07:45"
+      ],
+      "bike_hub_at_destination": "HUB-ZWD-ST",
+      "bikes_at_destination": {
+        "hub_id": "HUB-ZWD-ST",
+        "hub_name": "Deelfietsen Zwijndrecht station",
+        "bikes_available": 12,
+        "ebikes_available": 5,
+        "capacity": 20
+      },
+      "bike_availability": [
+        {
+          "hub_id": "HUB-ZWD-ST",
+          "hub_name": "Deelfietsen Zwijndrecht station",
+          "bikes_available": 12,
+          "ebikes_available": 5,
+          "capacity": 20
+        }
+      ]
+    },
+    {
+      "id": "BS-2",
+      "category": "bus",
+      "title": "Dordrecht Centraal → Papendrecht busstation",
+      "from": "DRT-CS",
+      "to": "PPD-BS",
+      "legs": [
+        {
+          "mode": "bus",
+          "from": "DRT-CS",
+          "to": "PPD-BS",
+          "duration_min": 22,
+          "line": "Lijn 11 (dummy)"
+        }
+      ],
+      "total_duration_min": 22,
+      "avg_duration_min": 22,
+      "duration_range_min": [
+        19,
+        28
+      ],
+      "frequency_per_hour": 3,
+      "sample_departures": [
+        "07:05",
+        "07:25",
+        "07:45"
+      ],
+      "bike_hub_at_destination": "HUB-PPD-BS",
+      "bikes_at_destination": {
+        "hub_id": "HUB-PPD-BS",
+        "hub_name": "Deelfietsen Papendrecht busstation",
+        "bikes_available": 8,
+        "ebikes_available": 4,
+        "capacity": 14
+      },
+      "bike_availability": [
+        {
+          "hub_id": "HUB-PPD-BS",
+          "hub_name": "Deelfietsen Papendrecht busstation",
+          "bikes_available": 8,
+          "ebikes_available": 4,
+          "capacity": 14
+        }
+      ]
+    },
+    {
+      "id": "BS-3",
+      "category": "bus",
+      "title": "Sliedrecht station → Dordrecht Centraal",
+      "from": "SLD-ST",
+      "to": "DRT-CS",
+      "legs": [
+        {
+          "mode": "bus",
+          "from": "SLD-ST",
+          "to": "DRT-CS",
+          "duration_min": 31,
+          "line": "Lijn 11 (dummy)",
+          "via": [
+            "PPD-BS"
+          ]
+        }
+      ],
+      "total_duration_min": 31,
+      "avg_duration_min": 31,
+      "duration_range_min": [
+        27,
+        38
+      ],
+      "frequency_per_hour": 2,
+      "sample_departures": [
+        "07:00",
+        "07:30",
+        "08:00"
+      ],
+      "bike_hub_at_destination": "HUB-DRT-CS",
+      "bikes_at_destination": {
+        "hub_id": "HUB-DRT-CS",
+        "hub_name": "Deelfietsen Dordrecht Centraal",
+        "bikes_available": 24,
+        "ebikes_available": 10,
+        "capacity": 40
+      },
+      "bike_availability": [
+        {
+          "hub_id": "HUB-DRT-CS",
+          "hub_name": "Deelfietsen Dordrecht Centraal",
+          "bikes_available": 24,
+          "ebikes_available": 10,
+          "capacity": 40
+        }
+      ]
+    },
+    {
+      "id": "BS-4",
+      "category": "bus",
+      "title": "Zwijndrecht station → Alblasserdam Cortgene",
+      "from": "ZWD-ST",
+      "to": "ALB-COR",
+      "legs": [
+        {
+          "mode": "bus",
+          "from": "ZWD-ST",
+          "to": "ALB-COR",
+          "duration_min": 16,
+          "line": "Lijn 18 (dummy)",
+          "via": [
+            "HIA-ST"
+          ]
+        }
+      ],
+      "total_duration_min": 16,
+      "avg_duration_min": 16,
+      "duration_range_min": [
+        14,
+        21
+      ],
+      "frequency_per_hour": 3,
+      "sample_departures": [
+        "07:10",
+        "07:30",
+        "07:50"
+      ],
+      "bike_hub_at_destination": "HUB-ALB-COR",
+      "bikes_at_destination": {
+        "hub_id": "HUB-ALB-COR",
+        "hub_name": "Deelfietsen Alblasserdam Cortgene",
+        "bikes_available": 6,
+        "ebikes_available": 2,
+        "capacity": 12
+      },
+      "bike_availability": [
+        {
+          "hub_id": "HUB-ALB-COR",
+          "hub_name": "Deelfietsen Alblasserdam Cortgene",
+          "bikes_available": 6,
+          "ebikes_available": 2,
+          "capacity": 12
+        }
+      ]
+    },
+    {
+      "id": "TM-1",
+      "category": "trein_deelfiets",
+      "title": "Sliedrecht → Kantoorlocatie Stadswerven (Dordrecht)",
+      "from": "SLD-ST",
+      "to": "DRT-KOOR",
+      "legs": [
+        {
+          "mode": "trein",
+          "from": "SLD-ST",
+          "to": "DRT-CS",
+          "duration_min": 13,
+          "line": "Sprinter (Merwede-Lingelijn)",
+          "via": [
+            "ZWD-ST"
+          ]
+        },
+        {
+          "mode": "overstap",
+          "from": "DRT-CS",
+          "to": "HUB-DRT-CS",
+          "duration_min": 3,
+          "note": "Deelfiets pakken"
+        },
+        {
+          "mode": "deelfiets",
+          "from": "DRT-CS",
+          "to": "DRT-KOOR",
+          "duration_min": 6,
+          "bike_hub": "HUB-DRT-CS",
+          "distance_km": 1.4,
+          "bikes_at_pickup": {
+            "hub_id": "HUB-DRT-CS",
+            "hub_name": "Deelfietsen Dordrecht Centraal",
+            "bikes_available": 24,
+            "ebikes_available": 10,
+            "capacity": 40
+          }
+        }
+      ],
+      "total_duration_min": 22,
+      "avg_duration_min": 22,
+      "duration_range_min": [
+        20,
+        27
+      ],
+      "frequency_per_hour": 2,
+      "sample_departures": [
+        "07:08",
+        "07:38",
+        "08:08",
+        "08:38"
+      ],
+      "bike_availability": [
+        {
+          "hub_id": "HUB-DRT-CS",
+          "hub_name": "Deelfietsen Dordrecht Centraal",
+          "bikes_available": 24,
+          "ebikes_available": 10,
+          "capacity": 40
+        }
+      ]
+    },
+    {
+      "id": "TM-2",
+      "category": "trein_deelfiets",
+      "title": "Zwijndrecht → Bedrijventerrein Dordtse Kil",
+      "from": "ZWD-ST",
+      "to": "DRT-KIL",
+      "legs": [
+        {
+          "mode": "trein",
+          "from": "ZWD-ST",
+          "to": "DRT-CS",
+          "duration_min": 6,
+          "line": "Sprinter (Merwede-Lingelijn)"
+        },
+        {
+          "mode": "overstap",
+          "from": "DRT-CS",
+          "to": "HUB-DRT-CS",
+          "duration_min": 3,
+          "note": "Deelfiets pakken"
+        },
+        {
+          "mode": "deelfiets",
+          "from": "DRT-CS",
+          "to": "DRT-KIL",
+          "duration_min": 18,
+          "bike_hub": "HUB-DRT-CS",
+          "distance_km": 4.6,
+          "bikes_at_pickup": {
+            "hub_id": "HUB-DRT-CS",
+            "hub_name": "Deelfietsen Dordrecht Centraal",
+            "bikes_available": 24,
+            "ebikes_available": 10,
+            "capacity": 40
+          }
+        }
+      ],
+      "total_duration_min": 27,
+      "avg_duration_min": 27,
+      "duration_range_min": [
+        25,
+        32
+      ],
+      "frequency_per_hour": 2,
+      "sample_departures": [
+        "07:20",
+        "07:50",
+        "08:20",
+        "08:50"
+      ],
+      "bike_availability": [
+        {
+          "hub_id": "HUB-DRT-CS",
+          "hub_name": "Deelfietsen Dordrecht Centraal",
+          "bikes_available": 24,
+          "ebikes_available": 10,
+          "capacity": 40
+        }
+      ]
+    },
+    {
+      "id": "TM-3",
+      "category": "trein_deelfiets",
+      "title": "Dordrecht Centraal → Bedrijventerrein Baanhoek (Sliedrecht)",
+      "from": "DRT-CS",
+      "to": "SLD-BAAN",
+      "legs": [
+        {
+          "mode": "trein",
+          "from": "DRT-CS",
+          "to": "SLD-ST",
+          "duration_min": 13,
+          "line": "Sprinter (Merwede-Lingelijn)",
+          "via": [
+            "ZWD-ST"
+          ]
+        },
+        {
+          "mode": "overstap",
+          "from": "SLD-ST",
+          "to": "HUB-SLD-ST",
+          "duration_min": 2,
+          "note": "Deelfiets pakken"
+        },
+        {
+          "mode": "deelfiets",
+          "from": "SLD-ST",
+          "to": "SLD-BAAN",
+          "duration_min": 8,
+          "bike_hub": "HUB-SLD-ST",
+          "distance_km": 2,
+          "bikes_at_pickup": {
+            "hub_id": "HUB-SLD-ST",
+            "hub_name": "Deelfietsen Sliedrecht station",
+            "bikes_available": 9,
+            "ebikes_available": 3,
+            "capacity": 16
+          }
+        }
+      ],
+      "total_duration_min": 23,
+      "avg_duration_min": 23,
+      "duration_range_min": [
+        21,
+        28
+      ],
+      "frequency_per_hour": 2,
+      "sample_departures": [
+        "07:12",
+        "07:42",
+        "08:12",
+        "08:42"
+      ],
+      "bike_availability": [
+        {
+          "hub_id": "HUB-SLD-ST",
+          "hub_name": "Deelfietsen Sliedrecht station",
+          "bikes_available": 9,
+          "ebikes_available": 3,
+          "capacity": 16
+        }
+      ]
+    },
+    {
+      "id": "TM-4",
+      "category": "trein_deelfiets",
+      "title": "Sliedrecht → Albert Schweitzer ziekenhuis (Dordrecht)",
+      "from": "SLD-ST",
+      "to": "W-ASZ",
+      "legs": [
+        {
+          "mode": "trein",
+          "from": "SLD-ST",
+          "to": "DRT-CS",
+          "duration_min": 13,
+          "line": "Sprinter (Merwede-Lingelijn)",
+          "via": [
+            "ZWD-ST"
+          ]
+        },
+        {
+          "mode": "overstap",
+          "from": "DRT-CS",
+          "to": "HUB-DRT-CS",
+          "duration_min": 3,
+          "note": "Deelfiets pakken"
+        },
+        {
+          "mode": "deelfiets",
+          "from": "DRT-CS",
+          "to": "W-ASZ",
+          "duration_min": 12,
+          "bike_hub": "HUB-DRT-CS",
+          "distance_km": 3.1,
+          "bikes_at_pickup": {
+            "hub_id": "HUB-DRT-CS",
+            "hub_name": "Deelfietsen Dordrecht Centraal",
+            "bikes_available": 24,
+            "ebikes_available": 10,
+            "capacity": 40
+          }
+        }
+      ],
+      "total_duration_min": 28,
+      "avg_duration_min": 28,
+      "duration_range_min": [
+        25,
+        34
+      ],
+      "frequency_per_hour": 2,
+      "sample_departures": [
+        "07:08",
+        "07:38",
+        "08:08",
+        "08:38"
+      ],
+      "bike_availability": [
+        {
+          "hub_id": "HUB-DRT-CS",
+          "hub_name": "Deelfietsen Dordrecht Centraal",
+          "bikes_available": 24,
+          "ebikes_available": 10,
+          "capacity": 40
+        }
+      ]
+    },
+    {
+      "id": "PD-1",
+      "category": "pr_deelfiets",
+      "title": "P+R Sliedrecht Westzijde → Bedrijventerrein Baanhoek",
+      "from": "PR-SLD-W",
+      "to": "SLD-BAAN",
+      "legs": [
+        {
+          "mode": "wandelen",
+          "from": "PR-SLD-W",
+          "to": "HUB-SLD-ST",
+          "duration_min": 3,
+          "distance_m": 168,
+          "note": "Lopen van P+R naar deelfietspunt bij station",
+          "bikes_at_destination_hub": {
+            "hub_id": "HUB-SLD-ST",
+            "hub_name": "Deelfietsen Sliedrecht station",
+            "bikes_available": 9,
+            "ebikes_available": 3,
+            "capacity": 16
+          }
+        },
+        {
+          "mode": "deelfiets",
+          "from": "SLD-ST",
+          "to": "SLD-BAAN",
+          "duration_min": 8,
+          "bike_hub": "HUB-SLD-ST",
+          "distance_km": 2,
+          "bikes_at_pickup": {
+            "hub_id": "HUB-SLD-ST",
+            "hub_name": "Deelfietsen Sliedrecht station",
+            "bikes_available": 9,
+            "ebikes_available": 3,
+            "capacity": 16
+          }
+        }
+      ],
+      "total_duration_min": 11,
+      "avg_duration_min": 11,
+      "duration_range_min": [
+        10,
+        14
+      ],
+      "note": "Auto parkeren op P+R, fiets pakken bij station.",
+      "pr_source": {
+        "pr_location": "PR-SLD-W",
+        "station": "SLD-ST",
+        "walking_distance_m": 168,
+        "walking_duration_min": 2.6,
+        "match_status": "probable",
+        "source_file": "pr_station_connections_all.csv"
+      },
+      "bike_availability": [
+        {
+          "hub_id": "HUB-SLD-ST",
+          "hub_name": "Deelfietsen Sliedrecht station",
+          "bikes_available": 9,
+          "ebikes_available": 3,
+          "capacity": 16
+        }
+      ]
+    },
+    {
+      "id": "PD-2",
+      "category": "pr_deelfiets",
+      "title": "P+R Sliedrecht Oostzijde → Albert Schweitzer ziekenhuis (trein + deelfiets)",
+      "from": "PR-SLD-O",
+      "to": "W-ASZ",
+      "legs": [
+        {
+          "mode": "wandelen",
+          "from": "PR-SLD-O",
+          "to": "SLD-ST",
+          "duration_min": 2,
+          "distance_m": 114,
+          "note": "Lopen van P+R naar perron"
+        },
+        {
+          "mode": "trein",
+          "from": "SLD-ST",
+          "to": "DRT-CS",
+          "duration_min": 13,
+          "line": "Sprinter (Merwede-Lingelijn)",
+          "via": [
+            "ZWD-ST"
+          ]
+        },
+        {
+          "mode": "overstap",
+          "from": "DRT-CS",
+          "to": "HUB-DRT-CS",
+          "duration_min": 3,
+          "note": "Deelfiets pakken"
+        },
+        {
+          "mode": "deelfiets",
+          "from": "DRT-CS",
+          "to": "W-ASZ",
+          "duration_min": 12,
+          "bike_hub": "HUB-DRT-CS",
+          "distance_km": 3.1,
+          "bikes_at_pickup": {
+            "hub_id": "HUB-DRT-CS",
+            "hub_name": "Deelfietsen Dordrecht Centraal",
+            "bikes_available": 24,
+            "ebikes_available": 10,
+            "capacity": 40
+          }
+        }
+      ],
+      "total_duration_min": 30,
+      "avg_duration_min": 30,
+      "duration_range_min": [
+        27,
+        36
+      ],
+      "frequency_per_hour": 2,
+      "sample_departures": [
+        "07:08",
+        "07:38",
+        "08:08",
+        "08:38"
+      ],
+      "note": "P+R, trein en deelfiets gecombineerd.",
+      "pr_source": {
+        "pr_location": "PR-SLD-O",
+        "station": "SLD-ST",
+        "walking_distance_m": 114,
+        "walking_duration_min": 1.8,
+        "match_status": "probable",
+        "source_file": "pr_station_connections_all.csv"
+      },
+      "bike_availability": [
+        {
+          "hub_id": "HUB-DRT-CS",
+          "hub_name": "Deelfietsen Dordrecht Centraal",
+          "bikes_available": 24,
+          "ebikes_available": 10,
+          "capacity": 40
+        }
+      ]
+    },
+    {
+      "id": "PD-3",
+      "category": "pr_deelfiets",
+      "title": "P+R Hardinxveld-Giessendam → Bedrijvenlocatie Develpark (trein + deelfiets)",
+      "from": "PR-HAR",
+      "to": "ZWD-DEV",
+      "legs": [
+        {
+          "mode": "wandelen",
+          "from": "PR-HAR",
+          "to": "HAR-ST",
+          "duration_min": 3,
+          "distance_m": 173,
+          "note": "Lopen van P+R naar perron"
+        },
+        {
+          "mode": "trein",
+          "from": "HAR-ST",
+          "to": "ZWD-ST",
+          "duration_min": 14,
+          "line": "Sprinter (Merwede-Lingelijn)",
+          "via": [
+            "SLD-ST"
+          ]
+        },
+        {
+          "mode": "overstap",
+          "from": "ZWD-ST",
+          "to": "HUB-ZWD-ST",
+          "duration_min": 2,
+          "note": "Deelfiets pakken"
+        },
+        {
+          "mode": "deelfiets",
+          "from": "ZWD-ST",
+          "to": "ZWD-DEV",
+          "duration_min": 7,
+          "bike_hub": "HUB-ZWD-ST",
+          "distance_km": 1.8,
+          "bikes_at_pickup": {
+            "hub_id": "HUB-ZWD-ST",
+            "hub_name": "Deelfietsen Zwijndrecht station",
+            "bikes_available": 12,
+            "ebikes_available": 5,
+            "capacity": 20
+          }
+        }
+      ],
+      "total_duration_min": 26,
+      "avg_duration_min": 26,
+      "duration_range_min": [
+        24,
+        31
+      ],
+      "frequency_per_hour": 2,
+      "sample_departures": [
+        "07:16",
+        "07:46",
+        "08:16",
+        "08:46"
+      ],
+      "note": "Treintijd Hardinxveld-Giessendam → Zwijndrecht is een schatting.",
+      "pr_source": {
+        "pr_location": "PR-HAR",
+        "station": "HAR-ST",
+        "walking_distance_m": 173,
+        "walking_duration_min": 2.6,
+        "match_status": "probable",
+        "source_file": "pr_station_connections_all.csv"
+      },
+      "bike_availability": [
+        {
+          "hub_id": "HUB-ZWD-ST",
+          "hub_name": "Deelfietsen Zwijndrecht station",
+          "bikes_available": 12,
+          "ebikes_available": 5,
+          "capacity": 20
+        }
+      ]
+    },
+    {
+      "id": "PD-4",
+      "category": "pr_deelfiets",
+      "title": "P+R Sliedrecht Oostzijde → Boskalis hoofdkantoor (Papendrecht)",
+      "from": "PR-SLD-O",
+      "to": "W-BOSKALIS",
+      "legs": [
+        {
+          "mode": "wandelen",
+          "from": "PR-SLD-O",
+          "to": "HUB-SLD-ST",
+          "duration_min": 2,
+          "distance_m": 114,
+          "note": "Lopen van P+R naar deelfietspunt bij station",
+          "bikes_at_destination_hub": {
+            "hub_id": "HUB-SLD-ST",
+            "hub_name": "Deelfietsen Sliedrecht station",
+            "bikes_available": 9,
+            "ebikes_available": 3,
+            "capacity": 16
+          }
+        },
+        {
+          "mode": "deelfiets",
+          "from": "SLD-ST",
+          "to": "W-BOSKALIS",
+          "duration_min": 22,
+          "bike_hub": "HUB-SLD-ST",
+          "distance_km": 5.6,
+          "bikes_at_pickup": {
+            "hub_id": "HUB-SLD-ST",
+            "hub_name": "Deelfietsen Sliedrecht station",
+            "bikes_available": 9,
+            "ebikes_available": 3,
+            "capacity": 16
+          }
+        }
+      ],
+      "total_duration_min": 24,
+      "avg_duration_min": 24,
+      "duration_range_min": [
+        22,
+        28
+      ],
+      "note": "Langere fietsroute; e-bike aanbevolen.",
+      "pr_source": {
+        "pr_location": "PR-SLD-O",
+        "station": "SLD-ST",
+        "walking_distance_m": 114,
+        "walking_duration_min": 1.8,
+        "match_status": "probable",
+        "source_file": "pr_station_connections_all.csv"
+      },
+      "bike_availability": [
+        {
+          "hub_id": "HUB-SLD-ST",
+          "hub_name": "Deelfietsen Sliedrecht station",
+          "bikes_available": 9,
+          "ebikes_available": 3,
+          "capacity": 16
+        }
+      ]
+    },
+    {
+      "id": "PD-3T",
+      "category": "pr_deelfiets",
+      "title": "Bedrijvenlocatie Develpark → P+R Hardinxveld-Giessendam (deelfiets + trein, terugreis)",
+      "from": "ZWD-DEV",
+      "to": "PR-HAR",
+      "legs": [
+        {
+          "mode": "deelfiets",
+          "from": "ZWD-DEV",
+          "to": "ZWD-ST",
+          "duration_min": 7,
+          "bike_hub": "HUB-ZWD-ST",
+          "distance_km": 1.8,
+          "note": "Met de deelfiets van vanochtend terug naar het station"
+        },
+        {
+          "mode": "overstap",
+          "from": "ZWD-ST",
+          "to": "ZWD-ST",
+          "duration_min": 2,
+          "note": "Deelfiets inleveren"
+        },
+        {
+          "mode": "trein",
+          "from": "ZWD-ST",
+          "to": "HAR-ST",
+          "duration_min": 14,
+          "line": "Sprinter (Merwede-Lingelijn)"
+        },
+        {
+          "mode": "wandelen",
+          "from": "HAR-ST",
+          "to": "PR-HAR",
+          "duration_min": 3,
+          "distance_m": 173,
+          "note": "Lopen van perron naar P+R"
+        }
+      ],
+      "total_duration_min": 26,
+      "avg_duration_min": 26,
+      "duration_range_min": [
+        24,
+        31
+      ],
+      "frequency_per_hour": 2,
+      "sample_departures": [
+        "16:16",
+        "16:46",
+        "17:16",
+        "17:46"
+      ],
+      "note": "Terugreis van PD-3: dezelfde tijden per deel en dezelfde bandbreedte, vertrektijden overgenomen van de heenrichting.",
+      "added_by": "Toegevoegd door Claude Code op verzoek van Joris (1 december 2026) voor voorbeeld 3: de omgekeerde reis van PD-3, niet door het projectteam gemaakt."
+    }
+  ]
+}
