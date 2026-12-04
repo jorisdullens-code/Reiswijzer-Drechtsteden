@@ -886,6 +886,7 @@ function parseRoadworks(xml) {
 }
 
 async function getPlannedRoadworks() {
+  if (String(process.env.ROADWORKS_ENABLED || 'true').toLowerCase() === 'false') return []; // Uit op kleine servers: de NDW-feed vraagt veel geheugen.
   if (roadworksCache.fetchedAt > Date.now() - 15 * 60 * 1000) return roadworksCache.items;
   const upstream = await fetch(NDW_PLANNED_WORKS_URL, { signal: AbortSignal.timeout(30_000), headers: { Accept: 'application/xml' } });
   if (!upstream.ok) throw new Error('De NDW-feed is tijdelijk niet beschikbaar.');
