@@ -12,6 +12,8 @@ const { analyse, toText } = require('./ai-analysis.js');
 
 const OLLAMA_URL =(process.env.OLLAMA_URL || 'http://127.0.0.1:11434').replace(/\/$/, '');
 const MODEL = process.env.AI_MODEL || 'gemma3:4b';
+// Ollama Cloud (https://ollama.com): zet OLLAMA_API_KEY; lokaal is geen sleutel nodig.
+const OLLAMA_AUTH = process.env.OLLAMA_API_KEY ? { Authorization: `Bearer ${process.env.OLLAMA_API_KEY}` } : {};
 const DAY_NAMES = ['maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag', 'zondag'];
 const SUNDAY_FIRST = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
 const TZ = 'Europe/Amsterdam';
@@ -201,7 +203,7 @@ function createAssistant(deps) {
   async function chat(messages, { format, maxTokens }) {
     const response = await fetch(`${OLLAMA_URL}/api/chat`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...OLLAMA_AUTH },
       body: JSON.stringify({ model: MODEL, messages, stream: false, format, keep_alive: '30m', options: { temperature: 0.2, num_ctx: 4096, num_predict: maxTokens } }),
       signal: AbortSignal.timeout(180_000),
     });
@@ -320,9 +322,9 @@ function createAssistant(deps) {
   // Draait Ollama en staat het model erop?
   async function status() {
     try {
-      const response = await fetch(`${OLLAMA_URL}/api/tags`, { signal: AbortSignal.timeout(3000) });
+      const response = await fetch(`${OLLAMA_URL}/api/tags`, { headers: OLLAMA_AUTH, signal: AbortSignal.timeout(3000) });
       const models = (await response.json()).models || [];
-      const installed = models.some((model) => model.name === MODEL || model.name === `${MODEL}:latest`);
+      const installed = Boolean(process.env.OLLAMA_API_KEY) || models.some((model) => model.name === MODEL || model.name === `${MODEL}:latest`);
       return { configured: installed, model: MODEL, reason: installed ? '' : `Het model ${MODEL} staat niet in Ollama.` };
     } catch {
       return { configured: false, model: MODEL, reason: 'Ollama draait niet op deze computer.' };
