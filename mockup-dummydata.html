@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Voorbeeld: OV, waterbus en deelfiets met dummydata</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;700&display=swap">
+<style>
+  :root { --navy:#144673; --navy2:#0D325A; --light:#84C3D1; --light2:#A9D5DF; --bg:#f3f7fa; --line:#d6e2ea; --muted:#4f6982;
+          --green:#2e7d4f; --orange:#c76a12; --red:#b3261e; --train:#ffc917; --bike:#e85a1b; --water:#1f7fb8; --walk:#7a8a99; --car:#144673; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Roboto, sans-serif; color:#14283c; background:var(--bg); }
+  h1,h2,h3,.cond { font-family:"Roboto Condensed", sans-serif; }
+  .frame { width:1280px; margin:0 auto; padding:0 0 28px; }
+  .label { font:700 13px "Roboto Condensed"; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:22px 28px 8px; }
+  header { background:#fff; border-bottom:1px solid var(--line); height:56px; display:flex; align-items:center; gap:28px; padding:0 28px; }
+  header .logo { font:700 15px "Roboto Condensed"; color:var(--navy); line-height:1.05; }
+  header nav { display:flex; gap:22px; font-size:13px; color:var(--muted); }
+  header nav b { color:var(--navy); }
+  .screen { display:grid; grid-template-columns: 560px 1fr; height:640px; background:#fff; border-bottom:1px solid var(--line); }
+  .panel { padding:18px 22px; overflow:hidden; border-right:1px solid var(--line); }
+  .tripbar { display:flex; align-items:center; gap:10px; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:14px; }
+  .tripbar .arrow { color:var(--muted); }
+  .tripbar .when { margin-left:auto; color:var(--muted); font-size:13px; }
+  .tripbar .btn { border:1px solid var(--navy); color:var(--navy); border-radius:6px; padding:3px 9px; font-size:12px; }
+  .row { display:grid; grid-template-columns: 34px 1fr auto; gap:12px; align-items:center; padding:12px 12px; border:1px solid var(--line); border-radius:10px; margin-top:8px; background:#fff; }
+  .row.best { border:2px solid var(--navy); }
+  .ico { width:34px; height:34px; border-radius:8px; display:grid; place-items:center; color:#fff; font:700 13px "Roboto Condensed"; }
+  .name { font:700 16px "Roboto Condensed"; color:var(--navy2); display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .sub { font-size:12.5px; color:var(--muted); margin-top:3px; }
+  .time { text-align:right; }
+  .time b { font:700 26px "Roboto Condensed"; color:var(--navy2); }
+  .time small { display:block; font-size:12px; color:var(--muted); }
+  .badge { font:500 11px Roboto; padding:2px 7px; border-radius:20px; }
+  .demo { background:#fff4d6; color:#7a5200; border:1px solid #f0d58a; }
+  .fast { background:#e3f2e8; color:var(--green); }
+  .warn { background:#fdeee0; color:var(--orange); }
+  .chain { display:flex; align-items:center; gap:4px; margin-top:5px; font-size:12px; color:var(--muted); }
+  .chip { display:inline-flex; align-items:center; gap:3px; padding:1px 6px; border-radius:4px; font-weight:500; font-size:11.5px; }
+  .c-car { background:#dde8f2; color:var(--car); } .c-train { background:#fff3c4; color:#6b5200; } .c-bike { background:#fde3d6; color:#8a3108; }
+  .c-walk { background:#e8edf1; color:#3d4b57; } .c-water { background:#d9edf8; color:#0d4d73; } .c-bus { background:#e6e0f5; color:#4a3a85; } .c-p { background:var(--navy); color:#fff; }
+  .divider { margin:14px 0 2px; font:700 12px "Roboto Condensed"; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); display:flex; gap:8px; align-items:center; }
+  .divider:after { content:""; flex:1; border-top:1px solid var(--line); }
+  .row.grey .name { color:#3f5568; } .row.grey .time b { font-size:15px; color:var(--muted); }
+  .map { position:relative; background:#eef3ec; }
+  .map svg { width:100%; height:100%; display:block; }
+  .legend { position:absolute; left:14px; bottom:14px; background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:12px; display:grid; gap:4px; }
+  .legend i { display:inline-block; width:22px; height:4px; border-radius:2px; vertical-align:middle; margin-right:6px; }
+  .note { font-size:12px; color:var(--muted); margin-top:12px; line-height:1.45; }
+  .back { font-size:13px; color:var(--navy); }
+  .big { font:700 40px "Roboto Condensed"; color:var(--navy2); margin:8px 0 0; }
+  .bar { display:flex; height:30px; border-radius:6px; overflow:hidden; margin:14px 0 6px; font:500 11.5px Roboto; }
+  .bar div { display:grid; place-items:center; color:#14283c; }
+  .steps { list-style:none; margin:10px 0 0; padding:0; border-left:2px solid var(--line); }
+  .steps li { position:relative; padding:0 0 12px 18px; font-size:13.5px; }
+  .steps li:before { content:""; position:absolute; left:-7px; top:3px; width:12px; height:12px; border-radius:50%; background:#fff; border:3px solid var(--navy); }
+  .steps li b { font-weight:500; } .steps li span { display:block; color:var(--muted); font-size:12.5px; }
+  .box { border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-top:10px; font-size:13px; }
+  .box h4 { margin:0 0 6px; font:700 14px "Roboto Condensed"; color:var(--navy2); }
+  .meter { height:8px; background:#e8edf1; border-radius:4px; overflow:hidden; margin-top:4px; } .meter div { height:100%; background:var(--green); }
+  .range { display:flex; gap:6px; align-items:flex-end; height:60px; margin-top:6px; }
+  .range div { flex:1; background:var(--light2); border-radius:3px 3px 0 0; position:relative; }
+  .range div.hi { background:var(--orange); opacity:.75; }
+  .range-l { display:flex; gap:6px; font-size:10.5px; color:var(--muted); } .range-l span { flex:1; text-align:center; }
+</style>
+</head>
+<body>
+
+<!-- SCHERM 1 -->
+<div class="frame" id="s1">
+  <div class="label">1 · Resultaten: Sliedrecht → Albert Schweitzer ziekenhuis, met nieuwe ketenreizen</div>
+  <header><div class="logo">Smart Delta<br>Drechtsteden</div><nav><b>Plan je reis</b><span>Inzichten</span><span>Data bijwerken</span><span>Over dit project</span></nav></header>
+  <div class="screen">
+    <div class="panel">
+      <div class="tripbar"><b>Sliedrecht station</b><span class="arrow">→</span><b>Albert Schweitzer ziekenhuis</b><span class="when">di 08:00</span><span class="btn">Wijzig</span></div>
+
+      <div class="row best">
+        <div class="ico" style="background:var(--train)"><span style="color:#5a4300">T+F</span></div>
+        <div><div class="name">Trein + deelfiets <span class="badge fast">Snelste</span> <span class="badge demo">Voorbeelddata</span></div>
+          <div class="chain"><span class="chip c-train">Sprinter 13</span>›<span class="chip c-walk">overstap 3</span>›<span class="chip c-bike">deelfiets 12</span></div>
+          <div class="sub">2× per uur · 24 deelfietsen bij Dordrecht Centraal</div></div>
+        <div class="time"><b>28 min</b><small>aankomst 08:28</small></div>
+      </div>
+
+      <div class="row">
+        <div class="ico" style="background:var(--car)">A</div>
+        <div><div class="name">Auto <span class="badge warn" style="background:#fbe3e1;color:#b3261e">druk</span></div>
+          <div class="sub">rijtijd 19 min + 12 min drukte (historische meting)</div></div>
+        <div class="time"><b>31 min</b><small>+3 min · aankomst 08:31</small></div>
+      </div>
+
+      <div class="row">
+        <div class="ico" style="background:var(--navy2)">P</div>
+        <div><div class="name">P+R + trein + deelfiets <span class="badge demo">Voorbeelddata</span></div>
+          <div class="chain"><span class="chip c-car">auto 3</span>›<span class="chip c-p">P</span><span class="chip c-walk">lopen 2</span>›<span class="chip c-train">Sprinter 13</span>›<span class="chip c-bike">deelfiets 12</span></div>
+          <div class="sub">P+R Sliedrecht Oostzijde · 2× per uur</div></div>
+        <div class="time"><b>33 min</b><small>+5 min · aankomst 08:33</small></div>
+      </div>
+
+      <div class="row">
+        <div class="ico" style="background:#6a5acd">B+F</div>
+        <div><div class="name">Bus + deelfiets <span class="badge demo">Voorbeelddata</span></div>
+          <div class="chain"><span class="chip c-bus">Lijn 11 31</span>›<span class="chip c-walk">overstap 3</span>›<span class="chip c-bike">deelfiets 12</span></div>
+          <div class="sub">2× per uur</div></div>
+        <div class="time"><b>46 min</b><small>+18 min · aankomst 08:46</small></div>
+      </div>
+
+      <div class="row">
+        <div class="ico" style="background:var(--green)">F</div>
+        <div><div class="name">Fiets</div><div class="sub">13,8 km</div></div>
+        <div class="time"><b>49 min</b><small>+21 min</small></div>
+      </div>
+
+      <div class="divider">Nog zonder volledige reistijd</div>
+      <div class="row grey"><div class="ico" style="background:var(--water)">W</div><div><div class="name">Waterbus</div><div class="sub">Geen waterbus op dit traject</div></div><div class="time"><b>—</b></div></div>
+
+      <div class="note">Rijen met <span class="badge demo">Voorbeelddata</span> komen uit de dummydataset (v0.2).</div>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 720 640">
+        <rect width="720" height="640" fill="#eef3ec"/>
+        <path d="M0 250 C 150 230, 260 300, 400 270 S 620 220, 720 240 L720 300 C 600 280, 450 330, 380 320 S 150 290, 0 310 Z" fill="#cfe4ef"/>
+        <path d="M220 640 C 240 520, 300 420, 330 300" stroke="#cfe4ef" stroke-width="40" fill="none"/>
+        <text x="520" y="262" font-size="12" fill="#5b7f99" font-family="Roboto">Merwede</text>
+        <text x="250" y="560" font-size="12" fill="#5b7f99" font-family="Roboto">Oude Maas</text>
+        <path d="M610 200 L 520 215 L 420 230 L 330 300" stroke="#ffc917" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M330 300 L 340 360 L 360 430 L 380 470" stroke="#e85a1b" stroke-width="6" fill="none" stroke-dasharray="1 0" stroke-linecap="round"/>
+        <path d="M610 200 C 560 260, 470 330, 380 470" stroke="#144673" stroke-width="4" fill="none" stroke-dasharray="7 6" opacity=".55"/>
+        <circle cx="610" cy="200" r="9" fill="#fff" stroke="#144673" stroke-width="4"/>
+        <text x="625" y="196" font-size="13" font-family="Roboto" font-weight="500" fill="#0D325A">Sliedrecht station</text>
+        <circle cx="330" cy="300" r="8" fill="#ffc917" stroke="#5a4300" stroke-width="2"/>
+        <text x="210" y="292" font-size="12.5" font-family="Roboto" fill="#0D325A">Dordrecht Centraal</text>
+        <g transform="translate(345,300)"><rect x="0" y="-11" width="70" height="20" rx="4" fill="#fff" stroke="#e85a1b"/><text x="7" y="3" font-size="11" font-family="Roboto" fill="#8a3108">24 fietsen</text></g>
+        <circle cx="380" cy="470" r="9" fill="#e85a1b" stroke="#fff" stroke-width="3"/>
+        <text x="396" y="475" font-size="13" font-family="Roboto" font-weight="500" fill="#0D325A">Albert Schweitzer ziekenhuis</text>
+        <circle cx="560" cy="212" r="6" fill="#0D325A"/><text x="540" y="235" font-size="11" font-family="Roboto" fill="#0D325A">P+R Oostzijde</text>
+      </svg>
+      <div class="legend"><div><i style="background:var(--train)"></i>Trein (voorbeeld)</div><div><i style="background:var(--bike)"></i>Deelfiets (voorbeeld)</div><div><i style="background:var(--navy);opacity:.55"></i>Auto</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCHERM 2 -->
+<div class="frame" id="s2">
+  <div class="label">2 · Details van "Trein + deelfiets"</div>
+  <header><div class="logo">Smart Delta<br>Drechtsteden</div><nav><b>Plan je reis</b><span>Inzichten</span><span>Data bijwerken</span><span>Over dit project</span></nav></header>
+  <div class="screen">
+    <div class="panel">
+      <div class="back">← Alle opties</div>
+      <div style="display:flex;gap:8px;align-items:center;margin-top:10px"><span class="name" style="font-size:18px">Trein + deelfiets</span><span class="badge demo">Voorbeelddata</span></div>
+      <div class="big">28 min</div>
+      <div style="color:var(--muted);font-size:14px">vertrek 08:00 → aankomst 08:28 · in de spits 25–34 min</div>
+
+      <div class="bar"><div style="flex:13;background:#ffe27a">Trein 13</div><div style="flex:3;background:#d5dde3">3</div><div style="flex:12;background:#f8b99a">Deelfiets 12</div></div>
+
+      <ul class="steps">
+        <li><b>08:00 Sliedrecht station</b><span>Sprinter richting Dordrecht · 2× per uur (07:08, 07:38, 08:08 …)</span></li>
+        <li><b>08:13 Dordrecht Centraal</b><span>Overstap: deelfiets pakken bij het station (3 min)</span></li>
+        <li><b>08:16 Deelfiets</b><span>3,1 km fietsen</span></li>
+        <li><b>08:28 Albert Schweitzer ziekenhuis</b><span>Werklocatie · ca. 4.000 werknemers (indicatief)</span></li>
+      </ul>
+
+      <div class="box"><h4>Deelfietsen bij Dordrecht Centraal</h4>
+        24 van 40 beschikbaar, waarvan 10 e-bikes
+        <div class="meter"><div style="width:60%"></div></div>
+        <div style="color:var(--muted);font-size:12px;margin-top:4px">Momentopname uit de dummydata. In de echte versie live via de deelfiets-API.</div>
+      </div>
+
+      <div class="box"><h4>Reistijd rustig tot spits</h4>
+        <div class="range"><div style="height:62%"></div><div style="height:70%"></div><div class="hi" style="height:100%"></div><div class="hi" style="height:92%"></div><div style="height:66%"></div><div class="hi" style="height:88%"></div><div style="height:62%"></div></div>
+        <div class="range-l"><span>06u</span><span>07u</span><span>08u</span><span>09u</span><span>12u</span><span>17u</span><span>20u</span></div>
+        <div style="color:var(--muted);font-size:12px;margin-top:4px">Bandbreedte 25–34 min uit de dataset, verdeeld over de spitsuren.</div>
+      </div>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 720 640">
+        <rect width="720" height="640" fill="#eef3ec"/>
+        <path d="M0 250 C 150 230, 260 300, 400 270 S 620 220, 720 240 L720 300 C 600 280, 450 330, 380 320 S 150 290, 0 310 Z" fill="#cfe4ef"/>
+        <path d="M220 640 C 240 520, 300 420, 330 300" stroke="#cfe4ef" stroke-width="40" fill="none"/>
+        <path d="M610 200 L 520 215 L 420 230 L 330 300" stroke="#ffc917" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M330 300 L 340 360 L 360 430 L 380 470" stroke="#e85a1b" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <circle cx="610" cy="200" r="9" fill="#fff" stroke="#144673" stroke-width="4"/><text x="625" y="196" font-size="13" font-family="Roboto" font-weight="500" fill="#0D325A">Sliedrecht station</text>
+        <circle cx="330" cy="300" r="8" fill="#ffc917" stroke="#5a4300" stroke-width="2"/><text x="210" y="292" font-size="12.5" font-family="Roboto" fill="#0D325A">Dordrecht Centraal</text>
+        <circle cx="380" cy="470" r="9" fill="#e85a1b" stroke="#fff" stroke-width="3"/><text x="396" y="475" font-size="13" font-family="Roboto" font-weight="500" fill="#0D325A">Albert Schweitzer ziekenhuis</text>
+        <text x="470" y="210" font-size="12" font-family="Roboto" fill="#6b5200">13 min</text><text x="362" y="390" font-size="12" font-family="Roboto" fill="#8a3108">12 min</text>
+      </svg>
+      <div class="legend"><div><i style="background:var(--train)"></i>Trein</div><div><i style="background:var(--bike)"></i>Deelfiets</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCHERM 3 -->
+<div class="frame" id="s3">
+  <div class="label">3 · Waterbus in plaats van "Veerpont binnenkort": Dordrecht → Alblasserdam</div>
+  <header><div class="logo">Smart Delta<br>Drechtsteden</div><nav><b>Plan je reis</b><span>Inzichten</span><span>Data bijwerken</span><span>Over dit project</span></nav></header>
+  <div class="screen">
+    <div class="panel">
+      <div class="tripbar"><b>Dordrecht Stadswerven</b><span class="arrow">→</span><b>Alblasserdam Cortgene</b><span class="when">di 08:00</span><span class="btn">Wijzig</span></div>
+      <div class="row">
+        <div class="ico" style="background:var(--car)">A</div>
+        <div><div class="name">Auto <span class="badge fast">Snelste</span></div><div class="sub">rijtijd 17 min + 3 min drukte</div></div>
+        <div class="time"><b>20 min</b><small>aankomst 08:20</small></div>
+      </div>
+      <div class="row">
+        <div class="ico" style="background:var(--water)">W</div>
+        <div><div class="name">Waterbus <span class="badge demo">Voorbeelddata</span></div>
+          <div class="chain"><span class="chip c-water">Waterbus 24</span></div>
+          <div class="sub">2× per uur · volgende 08:00, 08:30 · geen file op het water</div></div>
+        <div class="time"><b>24 min</b><small>+4 min · aankomst 08:24</small></div>
+      </div>
+      <div class="row">
+        <div class="ico" style="background:#6a5acd">B</div>
+        <div><div class="name">Bus</div><div class="sub">via Zwijndrecht station · OV-planner</div></div>
+        <div class="time"><b>34 min</b><small>+14 min</small></div>
+      </div>
+      <div class="row">
+        <div class="ico" style="background:var(--green)">F</div>
+        <div><div class="name">Fiets</div><div class="sub">10,2 km</div></div>
+        <div class="time"><b>36 min</b><small>+16 min</small></div>
+      </div>
+      <div class="box" style="margin-top:14px"><h4>Waterbus in de week</h4>
+        De waterbus heeft geen last van file: elke werkdag 22–28 min. Het verschil met de auto is nu 4 min;
+        op een drukke dag kan de waterbus sneller zijn.</div>
+      <div class="note">Vaartijden in dit voorbeeld komen uit de dummydataset en zijn niet echt.</div>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 720 640">
+        <rect width="720" height="640" fill="#eef3ec"/>
+        <path d="M120 640 C 200 520, 300 420, 360 330 S 520 150, 600 0 L 660 0 C 580 160, 420 330, 400 360 S 260 540, 190 640 Z" fill="#cfe4ef"/>
+        <text x="455" y="210" font-size="12" fill="#5b7f99" font-family="Roboto">Noord</text>
+        <path d="M300 470 C 340 400, 390 330, 450 250 S 520 150, 560 110" stroke="#1f7fb8" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M300 470 C 230 400, 260 300, 330 250 S 470 140, 560 110" stroke="#144673" stroke-width="4" fill="none" stroke-dasharray="7 6" opacity=".55"/>
+        <circle cx="300" cy="470" r="9" fill="#fff" stroke="#144673" stroke-width="4"/><text x="316" y="490" font-size="13" font-family="Roboto" font-weight="500" fill="#0D325A">Dordrecht Stadswerven</text>
+        <circle cx="560" cy="110" r="9" fill="#1f7fb8" stroke="#fff" stroke-width="3"/><text x="576" y="115" font-size="13" font-family="Roboto" font-weight="500" fill="#0D325A">Alblasserdam Cortgene</text>
+        <circle cx="430" cy="276" r="6" fill="#1f7fb8"/><text x="442" y="290" font-size="11.5" font-family="Roboto" fill="#0d4d73">Papendrecht</text>
+      </svg>
+      <div class="legend"><div><i style="background:var(--water)"></i>Waterbus (voorbeeld)</div><div><i style="background:var(--navy);opacity:.55"></i>Auto</div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

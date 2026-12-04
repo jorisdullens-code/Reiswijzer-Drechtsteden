@@ -1,0 +1,69 @@
+/* Pagina "Data bijwerken" */
+.page-wrap.import-wrap{display:block;max-width:1100px}
+.import-intro{margin-bottom:18px}
+.import-intro h1{margin:6px 0 8px;font:800 26px 'Roboto Condensed',sans-serif;color:#142f54;letter-spacing:-.5px}
+.import-intro p{max-width:760px;margin:0;color:#557185;font-size:12px;line-height:1.6}
+.import-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;margin-bottom:16px}
+.import-card{padding:18px;background:#fff;border:1px solid #e0eaf1;border-radius:13px;box-shadow:var(--shadow);margin-bottom:16px}
+.import-grid .import-card{margin-bottom:0}
+.import-card h2{margin:0 0 12px;font:800 16px 'Roboto Condensed',sans-serif;color:#173a64}
+.import-card[hidden]{display:none}
+.import-facts{display:grid;gap:0;margin:0}
+.import-facts div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #eef2f5;font-size:11px}
+.import-facts div:last-child{border-bottom:0}
+.import-facts dt{color:#6b8193}
+.import-facts dd{margin:0;color:#18344f;font-weight:600;text-align:right}
+.drop-zone{position:relative;display:grid;justify-items:center;gap:6px;padding:28px 16px;border:2px dashed #c9dbe6;border-radius:11px;background:#f7fafc;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}
+.drop-zone:hover,.drop-zone.is-dragging{background:#eaf4f7;border-color:#5aa4c7}
+.drop-zone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop-icon{font-size:26px;color:#284c6b}
+.drop-zone strong{font-size:12px;color:#18344f}
+.drop-zone small{font-size:10px;color:#7990a4}
+.format-help{margin:10px 0 0;font-size:11px;color:#557185}
+.format-help summary{cursor:pointer;font-weight:700;color:#254d73}
+.format-help p{line-height:1.55;margin:6px 0 0}
+.format-help code,.import-facts code{font-size:10px;background:#eef3f6;padding:1px 4px;border-radius:4px}
+.import-button{width:100%;margin-top:14px;cursor:pointer}
+.import-button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.import-note{margin:8px 0 0;font-size:10px;color:#7990a4;line-height:1.5}
+.progress-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.progress-time{font-size:10px;color:#7990a4}
+.progress-bar{height:8px;border-radius:5px;background:#eef3f6;overflow:hidden;margin:4px 0 10px}
+.progress-bar i{display:block;height:100%;width:0;background:#284c6b;border-radius:5px;transition:width .3s}
+.progress-bar.is-indeterminate i{width:100%;background:linear-gradient(90deg,#d6e5eb 0%,#284c6b 50%,#d6e5eb 100%);background-size:200% 100%;animation:import-progress 1.4s linear infinite}
+@keyframes import-progress{from{background-position:200% 0}to{background-position:0 0}}
+.import-progress[data-status="error"] .progress-bar i{background:#d9534a}
+.import-progress[data-status="error"] .progress-step{color:#a63830}
+.progress-step{margin:0;font-size:12px;font-weight:600;color:#244361}
+.progress-result{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
+.progress-result[hidden]{display:none}
+.progress-result div{display:grid;gap:2px;padding:10px;background:#f4f8fa;border:1px solid #d6e5eb;border-radius:9px}
+.progress-result b{font:800 16px 'Roboto Condensed',sans-serif;color:#17456e}
+.progress-result span{font-size:10px;color:#396b96}
+.result-link{grid-column:1/-1;justify-self:start;font-size:11px;font-weight:700;color:#174872;text-decoration:none}
+.result-link:hover{text-decoration:underline}
+.progress-log{margin-top:12px;font-size:10px;color:#6b8193}
+.progress-log summary{cursor:pointer}
+.progress-log pre{max-height:220px;overflow:auto;padding:10px;background:#f4f7f9;border-radius:8px;font-size:10px;white-space:pre-wrap}
+.import-history table{width:100%;border-collapse:collapse;font-size:11px}
+.import-history th{text-align:left;color:#7990a4;font-weight:700;font-size:9px;letter-spacing:.6px;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid #e3eaf0}
+.import-history td{padding:8px;border-bottom:1px solid #eef2f5;color:#18344f;vertical-align:top}
+.import-history small{color:#a63830}
+.tag{display:inline-block;padding:2px 6px;border-radius:5px;font-size:9px;font-weight:700}
+.tag.ok{background:#e3f3ea;color:#17456e}
+.tag.err{background:#ffe0dc;color:#a63830}
+.muted{color:#7990a4;font-size:11px;margin:0}
+/* Inlogscherm en uitlogknop */
+.login-card{max-width:440px;margin:40px auto;padding:28px}
+.login-card h1{margin:6px 0 8px;font:800 22px 'Roboto Condensed',sans-serif;color:#142f54}
+.login-card p{color:#557185;font-size:12px;line-height:1.55;margin:0 0 16px}
+.login-lock{display:grid;place-items:center;width:42px;height:42px;margin-bottom:12px;border-radius:11px;background:#e9f3f6;font-size:20px}
+.login-field{display:grid;gap:5px}
+.login-field input{font:500 14px Roboto,sans-serif;padding:11px 12px;border:1px solid #d5e3ed;border-radius:9px;background:#f7fafc;color:#18344f}
+.login-field input:focus{outline:2px solid #5aa4c7;outline-offset:1px;background:#fff}
+.login-error{margin:10px 0 0!important;padding:8px 10px;border-radius:8px;background:#fff1ef;color:#a63830!important;font-weight:600}
+.login-error[hidden]{display:none}
+.login-back{display:inline-block;margin-top:16px;font-size:11px;font-weight:700;color:#254d73;text-decoration:none}
+.import-intro-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.logout-button{flex:none;padding:7px 11px;border:1px solid #d5e3ed;border-radius:8px;background:#fff;color:#254d73;font:700 11px Roboto,sans-serif;cursor:pointer}
+.logout-button:hover{background:#eef5f9}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data bijwerken · Reiswijzer Drechtsteden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=pw-20261110">
+  <link rel="stylesheet" href="data-import.css?v=sd-20261109">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html?nieuw=1" title="Naar het startscherm" aria-label="Smart Delta Drechtsteden startpagina">
+        <span class="brand-mark"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M4 10c7-7 13 7 21 0s13-7 19 0M4 20c7-7 13 7 21 0s13-7 19 0M4 30c7-7 13 7 21 0s13-7 19 0"/></svg></span>
+        <span class="brand-copy"><strong>Smart Delta</strong><strong>Drechtsteden</strong></span>
+      </a>
+      <nav class="top-nav" aria-label="Hoofdnavigatie">
+        <a href="index.html#planner">Plan je reis</a>
+        <a href="index.html#inzichten">Inzichten</a>
+        <a class="active" href="data.html">Data bijwerken</a>
+        <a href="voorbeelden.html">Voorbeeldreizen</a>
+        <a href="over.html">Over dit project</a>
+      </nav>
+
+    </header>
+
+    <main class="main-content">
+      <div class="page-wrap import-wrap">
+        <div class="import-intro">
+          <div class="import-intro-head"><div><div class="eyebrow muted-eyebrow">BEHEER · SMART DELTA-DATA</div>
+          <h1>Nieuwe verkeersdata importeren</h1></div><button class="logout-button" id="logoutButton" type="button">Uitloggen</button></div>
+          <p>Upload een nieuw bestand van de opdrachtgever. De data wordt toegevoegd aan de bestaande uurgeschiedenis, waarna de drukteforecast opnieuw wordt berekend. Uren die al bestonden worden overschreven door de nieuwe waarden, dus niets wordt dubbel geteld.</p>
+        </div>
+
+        <div class="import-grid">
+          <section class="import-card" aria-labelledby="currentTitle">
+            <h2 id="currentTitle">Huidige forecast</h2>
+            <dl class="import-facts" id="currentFacts"><div><dt>Status</dt><dd>Laden…</dd></div></dl>
+          </section>
+
+          <section class="import-card" aria-labelledby="uploadTitle">
+            <h2 id="uploadTitle">Bestand uploaden</h2>
+            <label class="drop-zone" id="dropZone">
+              <input type="file" id="fileInput" accept=".xlsx,.xlsm,.csv">
+              <span class="drop-icon">⇪</span>
+              <strong id="dropLabel">Sleep een bestand hierheen of klik om te kiezen</strong>
+              <small>Excel (.xlsx, .xlsm) of CSV, in hetzelfde formaat als de eerdere aanleveringen</small>
+            </label>
+            <details class="format-help">
+              <summary>Welk formaat is nodig?</summary>
+              <p>Elk tabblad (of de CSV) moet deze kolommen hebben: <code>id_meetlocatie</code>, <code>start_meetperiode</code>, <code>eind_meetperiode</code> en <code>gem_intensiteit</code>. Optioneel zijn <code>rijstrook_rijbaan</code> en <code>voertuigcategorie</code>, die als filter dienen. Tabbladen zonder deze kolommen, zoals de mapping of toelichting, worden overgeslagen. Een tabblad <code>Tabblad_mapping</code> wordt gebruikt voor de namen van de meetpunten.</p>
+            </details>
+            <button class="primary-button import-button" id="importButton" type="button" disabled><span>→</span> Importeren en forecast herberekenen</button>
+            <p class="import-note">Grote Excelbestanden (±180 MB) kosten ongeveer 5 minuten. Je kunt deze pagina openlaten of later terugkomen; de import loopt door op de server.</p>
+          </section>
+        </div>
+
+        <section class="import-card import-progress" id="progressCard" hidden aria-live="polite">
+          <div class="progress-head"><h2 id="progressTitle">Bezig met importeren</h2><span class="progress-time" id="progressTime"></span></div>
+          <div class="progress-bar" id="progressBar"><i id="progressFill"></i></div>
+          <p class="progress-step" id="progressStep"></p>
+          <div class="progress-result" id="progressResult" hidden></div>
+          <details class="progress-log"><summary>Technisch logboek</summary><pre id="progressLog"></pre></details>
+        </section>
+
+        <section class="import-card" aria-labelledby="historyTitle">
+          <h2 id="historyTitle">Eerdere imports</h2>
+          <div id="importHistory" class="import-history"><p class="muted">Nog geen imports via deze pagina.</p></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="data-import.js?v=20261109"></script>
+</body>
+</html>

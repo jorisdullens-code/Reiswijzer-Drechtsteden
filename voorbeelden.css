@@ -1,0 +1,68 @@
+/* Tabblad Voorbeeldreizen (voorbeelden.html). Bouwt voort op styles.css (optierijen, ketenstappen, gele voorbeeldstijl). */
+.vb-main{max-width:1400px;margin:0 auto;padding:22px clamp(14px,2vw,30px) 26px}
+.vb-intro h1{margin:0 0 4px;font-size:28px;color:#0d325a}
+.vb-intro p{margin:0 0 14px;max-width:760px;font-size:14px;line-height:1.5;color:#33506b}
+.vb-main .voorbeeld-banner a{color:#5c4300;font-weight:600}
+.vb-layout{display:grid;grid-template-columns:minmax(420px,560px) minmax(0,1fr);gap:18px;align-items:start}
+.vb-panel{background:#fff;border:1px solid #dde7ee;border-radius:14px;padding:16px}
+.vb-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.vb-chip{border:1px solid #cfdde7;background:#fff;color:#1f4f80;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600}
+.vb-chip[aria-pressed=true]{background:#144673;border-color:#144673;color:#fff}
+.vb-list{display:grid;gap:8px}
+.vb-group{margin:12px 0 0;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#4f6982}
+.vb-list .option-card{width:100%;text-align:left;cursor:pointer}
+.vb-list .option-body{flex:1;min-width:0;display:grid;gap:3px}
+.vb-list .option-sub{font-size:12px;color:#4f6982}
+.vb-list .vb-route-title{color:#1c3550;font-size:12.5px}
+.vb-list .option-time{text-align:right;display:grid;gap:2px}
+.vb-list .option-details strong{font-family:'Roboto Condensed',sans-serif;font-size:26px;color:#0d325a}
+.vb-list .option-details strong small{font-size:12px}
+.vb-list .option-arrival{font-size:11px;color:#4f6982;white-space:nowrap}
+.vb-list .option-chevron{color:#9fb1bf;font-size:20px}
+.vb-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:8px}
+.vb-detail-head h2{margin:0;font-size:24px;color:#0d325a}
+.vb-detail-head .detail-when{display:block;font-size:13px;color:#4f6982;margin-top:3px}
+.vb-detail-head .detail-duration{font-family:'Roboto Condensed',sans-serif;font-size:34px;color:#0d325a;white-space:nowrap}
+.vb-panel .detail-back{border:0;background:none;color:#144673;font-weight:600;font-size:13px;padding:0}
+.vb-text{font-size:13.5px;line-height:1.5;color:#33506b;margin:12px 0}
+.vb-panel .voorbeeld-panel{border:1px solid #e3e9ee;border-radius:12px;padding:12px;background:#f8fafc}
+.vb-times{display:flex;flex-wrap:wrap;gap:5px}
+.vb-times b{font-family:'Roboto Condensed',sans-serif;font-size:13px;background:#eef3f7;border-radius:5px;padding:2px 7px;color:#144673}
+.vb-links a{display:inline-block;margin-top:4px;color:#144673;font-weight:600;font-size:13px}
+.vb-map-card{position:sticky;top:78px;background:#fff;border:1px solid #dde7ee;border-radius:14px;overflow:hidden}
+.vb-map{height:calc(100vh - 230px);min-height:460px}
+.vb-legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:9px 12px;border-top:1px solid #e3e9ee;font-size:12px;color:#33506b}
+.vb-legend span{display:inline-flex;align-items:center;gap:5px}
+.vb-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;border:3px solid;background:#fff}
+.vb-legend em{display:inline-block;width:18px;height:4px;border-radius:2px}
+.vb-legend em.walk{height:0;border-top:4px dotted #168268}
+.vb-legend .vb-legend-p,.vb-pr-icon span{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:4px;background:#144673;color:#fff;font-size:11px;font-weight:700;font-style:normal}
+.vb-pr-icon span{width:20px;height:20px;box-shadow:0 0 0 2px #fff}
+.vb-legend .vb-legend-note{color:#7a5600;background:#fff3cc;border-radius:999px;padding:1px 8px}
+.vb-source{display:block;margin-top:12px;font-size:11px;color:#4f6982}
+.vb-scenarios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:4px 0 26px}
+.vb-scenario{display:flex;flex-direction:column;gap:7px;padding:16px 18px;background:#fffcf0;border:1px solid #e9c46a;border-top:6px solid #e0a800;border-radius:14px;color:#172c35;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.vb-scenario:hover{border-color:#e0a800;box-shadow:0 6px 18px #7a560018}
+.vb-scenario-top{display:flex;justify-content:space-between;align-items:center}
+.vb-scenario-number{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#7a5600}
+.vb-scenario .mode-icon{width:34px;height:34px}
+.vb-scenario .mode-icon svg{width:20px;height:20px}
+.vb-scenario strong{font-family:'Roboto Condensed',sans-serif;font-size:20px;line-height:1.2;color:#0d325a}
+.vb-scenario-trip{font-size:13px;font-weight:600;color:#1f4f80}
+.vb-scenario-text{font-size:13px;line-height:1.5;color:#33506b;flex:1}
+.vb-scenario-modes{display:flex;flex-wrap:wrap;gap:5px}
+.vb-scenario-modes span{font-size:11.5px;padding:2px 8px;border-radius:999px;background:#eef3f7;color:#144673}
+.vb-scenario-modes span.is-demo{background:#ffefb8;color:#5c4300;border:1px solid #e9c46a}
+.vb-scenario-go{margin-top:4px;font-weight:700;font-size:13.5px;color:#144673}
+.vb-subhead{margin:0 0 2px;font-size:20px;color:#0d325a}
+.vb-subtext{margin:0 0 12px;font-size:13px;color:#4f6982}
+.vb-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 0 14px;padding:13px 18px;background:#fff;border:1px solid #cfdde7;border-radius:12px;color:#144673;font-family:'Roboto Condensed',sans-serif;font-size:17px;font-weight:700;text-align:left;scroll-margin-top:78px}
+.vb-toggle:hover{border-color:#84c3d1;background:#f6fafc}
+.vb-toggle b{font-size:15px;transition:transform .15s}
+.vb-toggle[aria-expanded=true] b{transform:rotate(180deg)}
+.vb-all[hidden]{display:none}
+.vb-scenario-go{display:flex;flex-wrap:wrap;gap:8px}
+.vb-scenario-go a{padding:7px 12px;border-radius:9px;background:#144673;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.vb-scenario-go a+a{background:#fff;color:#144673;border:1px solid #144673}
+.vb-scenario-go a:hover{filter:brightness(1.1)}
+.option-tag.vb-added{background:#e7edf4;color:#144673;border:1px solid #cfdde7}

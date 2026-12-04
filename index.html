@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f7">
+  <title>Reiswijzer Drechtsteden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=voorbeeld4-20261201">
+  <link rel="stylesheet" href="ask-ai.css?v=1-20261115">
+  <link rel="stylesheet" href="maps.css?v=sd-20261109">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body class="is-start" data-view="start">
+  <div class="app-shell">
+  <div class="start-scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <g id="sceneCar"><path d="M0 22h64v-8l-9-3-9-9H20l-10 9-8 2z"/><circle cx="15" cy="23" r="6"/><circle cx="50" cy="23" r="6"/></g>
+        <g id="sceneBike"><circle cx="0" cy="0" r="9"/><circle cx="30" cy="0" r="9"/><path d="M0 0l9-15h14l7 15M9-15l6 15M23-15l-2-6h-5M15 0l4-24"/><circle cx="19" cy="-31" r="4"/></g>
+        <g id="sceneWindmill"><path d="M-9 70L-5 0h10l4 70z"/><path d="M-12 0h24l-12-14z"/><g class="scene-blades"><path d="M0 -6l3-52h-6zM0 -6l52 3v-6zM0 -6l-3 52h6zM0 -6l-52-3v6z"/></g></g>
+      </defs>
+      <!-- Horizon: molens van Kinderdijk en de Grote Kerk van Dordrecht -->
+      <g class="scene-skyline">
+        <use href="#sceneWindmill" x="150" y="168"/>
+        <use href="#sceneWindmill" x="250" y="178"/>
+        <use href="#sceneWindmill" x="335" y="190"/>
+        <path d="M1150 238v-110l14-10v-24h6v-14h6v14h6v24l14 10v110zM1080 238v-38l25-20 25 20v38zM1210 238v-30h40v30zM1260 238v-48l20-14 20 14v48z"/>
+      </g>
+      <!-- Spoorbrug met trein -->
+      <g class="scene-bridge">
+        <path d="M0 214h1440" stroke-width="5"/>
+        <path d="M520 214q90-70 180 0q90-70 180 0q90-70 180 0" fill="none" stroke-width="3"/>
+        <path d="M520 214v40M700 214v40M880 214v40M1060 214v40" stroke-width="7"/>
+      </g>
+      <g class="scene-train">
+        <path d="M0 210v-24q0-8 12-10h96v34zM112 210v-34h96v34zM212 210v-34h96v34z"/>
+        <path class="scene-window" d="M20 186h18v8H20zM50 186h18v8H50zM80 186h18v8H80zM124 186h18v8h-18zM154 186h18v8h-18zM184 186h18v8h-18zM224 186h18v8h-18zM254 186h18v8h-18zM284 186h18v8h-18z"/>
+      </g>
+      <!-- Rivier met waterbus en veerpont -->
+      <path class="scene-water" d="M0 252h1440v80H0z"/>
+      <path class="scene-wave" d="M40 272q20-6 40 0t40 0M300 300q20-6 40 0t40 0M620 280q20-6 40 0t40 0M940 306q20-6 40 0t40 0M1220 276q20-6 40 0t40 0"/>
+      <g class="scene-boat"><g class="scene-bob"><path d="M0 0h150l-18 18H14z"/><path d="M22 0v-18h86l16 18z"/><path class="scene-window" d="M34-12h14v7H34zM56-12h14v7H56zM78-12h14v7H78z"/></g></g>
+      <g class="scene-ferry"><g class="scene-bob"><path d="M0 0h96l-8 12H8z"/><path d="M38 0v-16h20v16z"/><path d="M-6 0h8M94 0h8" stroke-width="3"/></g></g>
+      <!-- Kade: weg met auto's en fietspad -->
+      <path class="scene-road" d="M0 342h1440v30H0z"/>
+      <path class="scene-lane" d="M0 357h1440"/>
+      <g class="scene-car scene-car-1"><use href="#sceneCar"/></g>
+      <g class="scene-car scene-car-2"><use href="#sceneCar"/></g>
+      <g class="scene-car scene-car-3"><use href="#sceneCar"/></g>
+      <path class="scene-bikelane" d="M0 400h1440"/>
+      <g class="scene-bike scene-bike-1"><use href="#sceneBike"/></g>
+      <g class="scene-bike scene-bike-2"><use href="#sceneBike"/></g>
+    </svg>
+  </div>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Naar het startscherm" title="Naar het startscherm">
+        <span class="brand-mark"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M4 10c7-7 13 7 21 0s13-7 19 0M4 20c7-7 13 7 21 0s13-7 19 0M4 30c7-7 13 7 21 0s13-7 19 0"/></svg></span>
+        <span class="brand-copy"><strong>Smart Delta</strong><strong>Drechtsteden</strong></span>
+      </a>
+      <nav class="top-nav" aria-label="Hoofdnavigatie">
+        <a class="active" href="#planner">Plan je reis</a>
+        <a href="#inzichten">Inzichten</a>
+        <a href="data.html">Data bijwerken</a>
+        <a href="voorbeelden.html">Voorbeeldreizen</a>
+        <a href="over.html">Over dit project</a>
+      </nav>
+      <button class="tour-open" id="tourOpen" type="button" title="Bekijk de rondleiding opnieuw"><span aria-hidden="true">?</span> Rondleiding</button>
+
+    </header>
+
+    <main class="main-content" id="planner">
+      <div class="voorbeeld-modus" id="voorbeeldModusBar" hidden></div>
+      <div class="page-wrap">
+        <section class="planner-card" aria-label="Reis invullen">
+          <div class="planner-heading"><div class="eyebrow"><span></span> REISWIJZER DRECHTSTEDEN</div><h1>Plan je reis vooruit</h1><p class="start-lead">Vul je vertrekpunt en bestemming in. Je ziet dan de reistijd met de auto, het OV, de fiets, P+R en de veerpont, de verwachte drukte en afsluitingen onderweg.</p></div>
+          <div class="field-group route-fields">
+            <label class="field"><span class="field-label">VANAF</span><div class="field-control address-field"><span class="field-dot origin-dot"></span><input id="origin" placeholder="Waar vertrek je?" aria-label="Vertrekadres" autocomplete="off"><button class="locate-button" id="locateOrigin" type="button" aria-label="Gebruik mijn locatie als vertrekpunt" title="Gebruik mijn locatie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Mijn locatie</span></button><button class="clear-location" id="clearOrigin" type="button" aria-label="Wis vertrekadres" title="Wis vertrekadres" hidden>×</button><div class="address-suggestions" id="originSuggestions"></div></div></label>
+            <button class="swap-button" id="swapButton" aria-label="Wissel vertrek en bestemming">⇅</button>
+            <label class="field"><span class="field-label">NAAR</span><div class="field-control address-field"><span class="field-dot destination-dot"></span><input id="destination" placeholder="Waar wil je naartoe?" aria-label="Bestemmingsadres" autocomplete="off"><button class="clear-location" id="clearDestination" type="button" aria-label="Wis bestemming" title="Wis bestemming" hidden>×</button><div class="address-suggestions" id="destinationSuggestions"></div></div></label>
+            <datalist id="placeSuggestions"></datalist>
+          </div>
+          <div class="time-mode" role="group" aria-label="Vertrekken of aankomen"><button type="button" data-time-mode="depart" aria-pressed="true">Vertrekken om</button><button type="button" data-time-mode="arrive" aria-pressed="false">Aankomen om</button></div>
+          <div class="field-group time-fields">
+            <label class="field date-field"><span class="field-label" id="dateLabel">VERTREKDATUM</span><span class="field-control"><span class="input-icon">▦</span><input id="travelDate" type="date" aria-label="Vertrekdatum"></span></label>
+            <label class="field time-field"><span class="field-label" id="timeLabel">VERTREKTIJD</span><span class="field-control"><span class="input-icon">◷</span><input id="travelTime" type="time" value="08:30" aria-label="Vertrektijd"></span></label>
+            <button class="primary-button" id="planButton"><span>→</span> Toon je reis</button>
+          </div>
+        </section>
+
+        <div class="trip-bar" id="tripBar">
+          <button class="trip-bar-button" id="tripEdit" type="button" aria-label="Reis wijzigen"><span class="trip-bar-route"><span class="field-dot origin-dot"></span><strong id="tripFrom">Vertrek</strong><span class="trip-arrow">→</span><span class="field-dot destination-dot"></span><strong id="tripTo">Bestemming</strong></span><span class="trip-bar-when" id="tripWhen"></span><span class="trip-bar-edit">Wijzig</span></button><button class="trip-return trip-week" id="tripWeek" type="button" title="Terug naar het weekoverzicht">‹ Je week</button><button class="trip-return" id="tripReturn" type="button" title="Plan dezelfde reis terug">⇄ Terugreis</button>
+        </div>
+
+        <section class="week-view" id="weekView" aria-labelledby="weekViewTitle">
+          <div class="week-view-head">
+            <div><h2 id="weekViewTitle">Je week</h2><p id="weekViewLead"></p></div>
+            <div class="week-controls">
+              <div class="week-switch" id="weekSwitch" role="group" aria-label="Heenreis of terugreis"><span class="week-switch-thumb" aria-hidden="true"></span><button type="button" id="weekOut" data-direction="out" aria-pressed="true">Heenreis</button><button type="button" id="weekBack" data-direction="back" aria-pressed="false">Terugreis</button></div>
+              <label class="week-time"><span id="weekTimeLabel">Vertrek</span><select id="weekTime" aria-label="Tijdstip"></select></label>
+            </div>
+          </div>
+          <div class="wk-filter"><span>Welke dagen reis je?</span><div class="wk-chips" id="weekDayChips" role="group" aria-label="Kies de dagen"></div></div>
+          <p class="voorbeeld-banner week-voorbeeld" id="weekVoorbeeldNote" hidden><b>Voorbeelddata</b> De gele opties komen uit de dummydata. Die kent per traject alleen een reistijd rustig, gemiddeld en in de spits, niet per dag. Aanname: alleen een busdeel staat in de file (spits op werkdagen 7–9 en 16–18 uur, weekend rustig); trein, waterbus, deelfiets en lopen houden elke dag de gemiddelde tijd, plus wachten op de vertrektijd. Auto en fiets zijn echt berekend.</p><p class="week-advice" id="weekAdvice" aria-live="polite" hidden></p>
+          <ol class="wk-list" id="weekRows"></ol>
+          <small class="week-caveat">Auto: rijtijd van de route plus de verwachte drukte voor die weekdag uit de metingen van 2022–2026. Die drukte kennen we alleen op de meetpunten in en rond de Drechtsteden; files verderop, bijvoorbeeld bij Utrecht of Rotterdam, zitten er niet in. Het is een gewone week: geen live verkeer, en afsluitingen zijn niet meegerekend. OV en Parkeer &amp; reis volgen de dienstregeling (bron: OVapi) en tonen het eerste advies bij jouw tijdstip. Parkeer &amp; reis telt het wachten op het station mee; het OV telt vanaf het vertrek van het advies.</small>
+        </section>
+
+        <div class="journey-layout">
+          <div class="journey-panel">
+            <section class="alternatives-section" id="opties" aria-label="Reisopties">
+              <div class="options-heading"><h2>Je reisopties</h2><p>Gesorteerd op reistijd. Kies een optie voor alle details.</p></div>
+              <p class="voorbeeld-banner" id="voorbeeldBanner" hidden><b>Voorbeelddata</b> Rijen met een gele rand komen uit een dummydataset: lijnen, vertrektijden en deelfietsen zijn verzonnen. Ze laten zien hoe de Reiswijzer werkt als er echte OV-, P+R- en deelfietsdata is.</p>
+              <div class="options-grid" id="optionsGrid">
+                <div class="options-divider" id="optionsDivider" hidden>Nog zonder volledige reistijd</div>
+                <button class="option-card" type="button" data-mode="car" aria-pressed="false"><span class="mode-icon car" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l1.6-4.2A2 2 0 0 1 8.5 7.5h7a2 2 0 0 1 1.9 1.3L19 13"/><rect x="3" y="13" width="18" height="5" rx="1.5"/><path d="M6 18v2M18 18v2"/><circle cx="7" cy="15.5" r=".8"/><circle cx="17" cy="15.5" r=".8"/></svg></span><span class="option-body"><span class="option-name">Auto</span><span class="option-sub"><span id="carDistance">Na routeberekening</span><span class="option-sep"> · </span><span id="cardTraffic"></span></span></span><span class="option-time"><span class="option-details"><strong id="carDuration">— <small>min</small></strong></span><span class="option-arrival" id="carArrival"></span></span><span class="option-chevron" aria-hidden="true">›</span></button>
+                <button class="option-card" type="button" data-mode="bike" aria-pressed="false"><span class="mode-icon bike" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M10 8l2 8h-6M14 5h2"/></svg></span><span class="option-body"><span class="option-name">Fiets</span><span class="option-sub"><span id="bikeDistance">Na routeberekening</span><span id="bikeMeta" hidden>Fietsroute via OpenStreetMap</span></span></span><span class="option-time"><span class="option-details"><strong id="bikeDuration">— <small>min</small></strong></span><span class="option-arrival" id="bikeArrival"></span></span><span class="option-chevron" aria-hidden="true">›</span></button>
+                <button class="option-card" type="button" data-mode="park" aria-pressed="false"><span class="mode-icon park" aria-hidden="true"><span class="pr-logo">P<b>+</b>R</span></span><span class="option-body"><span class="option-name">Parkeer &amp; reis <span class="option-tag chain-tag">ketenreis</span></span><span class="option-sub"><span id="parkMeta">Auto → P+R → lopen → trein</span><span id="parkDistance" hidden>Auto naar P+R</span></span></span><span class="option-time"><span class="option-details"><strong id="parkDuration">— <small>min</small></strong></span><span class="option-arrival" id="parkArrival"></span></span><span class="option-chevron" aria-hidden="true">›</span></button>
+                <button class="option-card transit-card" type="button" data-mode="transit" aria-pressed="false"><span class="mode-icon transit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 20l-1.5 2M15 20l1.5 2M8 16l-1 4M16 16l1 4"/><circle cx="9" cy="13" r=".6"/><circle cx="15" cy="13" r=".6"/></svg></span><span class="option-body"><span class="option-name">OV</span><span class="option-sub"><span class="transit-bike-meta" id="transitBikeMeta" aria-live="polite">Reistijd bekijken via 9292 of Google Maps</span><span id="transitDistance" hidden>actuele OV-reistijd</span></span></span><span class="option-time"><span class="option-details"><strong id="transitDuration"><span class="option-partial">tijd onbekend</span></strong></span><span class="option-arrival" id="transitArrival">bekijk reisadvies</span></span><span class="option-chevron" aria-hidden="true">›</span></button>
+                <button class="option-card ferry-card" type="button" data-mode="ferry" aria-pressed="false"><span class="mode-icon ferry" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h16l-2.2 4H6.2z"/><path d="M7 14v-4h8l2 4M10 10V7h3"/><path d="M2 21c2-1.2 3.5-1.2 5 0s3.5 1.2 5 0 3.5-1.2 5 0 3.5 1.2 5 0"/></svg></span><span class="option-body"><span class="option-name">Veerpont <span class="option-tag">binnenkort</span></span><span class="option-sub"><span id="ferryMeta">Waterbus en voetveren in de Drechtsteden</span></span></span><span class="option-time"><span class="option-details"><strong id="ferryDuration"><span class="option-partial">tijd onbekend</span></strong></span><span class="option-arrival" id="ferryArrival">vaartijden volgen</span></span><span class="option-chevron" aria-hidden="true">›</span></button>
+              </div>
+            </section>
+
+            <section class="forecast-card" id="prognose" aria-label="Details van je traject">
+              <button class="detail-back" id="detailBack" type="button">← Alle opties</button>
+              <div class="card-heading detail-head">
+                <div><div class="eyebrow muted-eyebrow" hidden><span id="forecastModeLabel">AUTO</span> · <span id="forecastDay">VANDAAG</span></div><h3 id="journeyHeading">Jouw traject</h3><span class="detail-when" id="detailWhen"></span></div>
+                <strong class="detail-duration" id="detailDuration"></strong>
+              </div>
+              <div class="traffic-summary is-unknown"><span class="traffic-icon">↗</span><div><strong id="trafficStatus">Klaar om te plannen</strong><small id="trafficDescription">Kies ‘Toon je reis’ voor reistijd en afsluitingen.</small></div><span class="confidence" id="confidenceNote" hidden>Historische verwachting · geen live verkeer</span></div>
+              <p class="better-time" id="betterTime" hidden></p><p class="voorbeeld-banner detail" id="voorbeeldDetailBanner" hidden><b>Voorbeelddata</b> Deze reis komt uit een dummydataset, niet uit een echte dienstregeling. Gebruik hem niet om echt te reizen.</p>
+              <div class="mode-detail" id="modeDetail" aria-live="polite" hidden><p id="modeDetailText"></p><div class="transit-plan" id="transitPlanPanel" hidden><div class="park-panel-heading"><strong>Je OV-reis</strong><span class="transit-source">Dienstregeling</span></div><div class="transit-options" id="transitOptions" role="group" aria-label="Kies een reisadvies"></div><ol class="chain-steps" id="transitSteps"></ol><small class="transit-bike-caveat" id="transitCaveat">Reisadvies volgens de dienstregeling (bron: OVapi). Vertragingen van bus, tram en metro zijn verwerkt waar ze bekend zijn; treinvertragingen nog niet. Controleer je reis kort voor vertrek.</small></div><div class="transit-bike-panel" id="transitBikePanel" hidden><div class="transit-bike-panel-heading"><strong>Donkey-fietsen bij je bestemming</strong><span id="transitBikeUpdated"></span></div><p id="transitBikeSummary"></p><ul id="transitBikeHubs"></ul><small class="transit-bike-caveat">Dit is de actuele beschikbaarheid rond je bestemming; aantallen kunnen veranderen.</small></div><div class="park-panel" id="parkPanel" hidden><div class="park-panel-heading"><strong>Je ketenreis: auto, lopen en trein</strong><span class="park-prototype">Prototype</span></div><div class="chain-bar" id="parkChainBar"></div><ol class="chain-steps" id="parkChain"></ol><p class="park-others-heading" id="parkOthersHeading">Andere P+R's langs je route</p><p id="parkPanelSummary"></p><ul id="parkCandidates"></ul><small class="park-caveat" id="parkCaveat"></small></div><div class="park-panel voorbeeld-panel" id="voorbeeldPanel" hidden><div class="park-panel-heading"><strong id="voorbeeldTitle">Je reis</strong><span class="park-prototype demo">Voorbeelddata</span></div><div class="chain-bar" id="voorbeeldBar"></div><ol class="chain-steps" id="voorbeeldSteps"></ol><div class="voorbeeld-extra" id="voorbeeldExtra"></div><small class="park-caveat" id="voorbeeldCaveat"></small></div><div class="mode-detail-links"><a id="modePrimaryLink" href="#" target="_blank" rel="noopener noreferrer" hidden></a><a id="modeSecondaryLink" href="#" target="_blank" rel="noopener noreferrer" hidden></a></div></div>
+
+              <details class="detail-block" id="blockDrukte">
+                <summary>Drukte rond je vertrektijd</summary>
+                <div class="delay-summary" aria-live="polite"><div><span class="delay-icon">◷</span><span><strong>Extra reistijd</strong><small>Ten opzichte van een rit zonder drukte</small></span></div><strong class="delay-value" id="extraTravelTime">— min</strong><small id="extraTravelTimeNote">De schatting verschijnt na het berekenen van je route</small></div>
+                <div class="chart-wrap" id="trafficWave">
+                  <div class="chart-heading"><strong>Vertraging en snelheid per uur</strong><span>Op basis van de gemeten snelheid op jouw route</span></div>
+                  <div class="chart-empty" id="chartEmpty">Bereken je autoroute om de historische drukte per uur te bekijken.</div>
+                  <div class="chart-body" id="chartBody" hidden><div class="chart-ylabels"><b>Extra</b><span>10 min</span><span>5 min</span><span>0 min</span></div><div class="chart-content"><div class="chart-hours"><span>00:00</span><span>03:00</span><span>06:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>18:00</span><span>21:00</span><span>24:00</span></div><div class="chart-plot"><div class="chart-gridline high"></div><div class="chart-gridline middle"></div><div class="chart-gridline low"></div><svg viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Staafdiagram van relatieve verkeersdrukte met een lijn voor de gemiddelde routesnelheid"><g id="chartBars"></g><path id="chartFill" class="chart-fill" d=""/><path id="chartPath" class="chart-line" d=""/><g id="chartPoints"></g></svg><div id="chartMarker" class="chart-marker"><span>08:30</span><i></i></div></div><div class="chart-footnote"><span><i class="chart-legend-bars"></i>Balken: extra reistijd <i class="chart-legend-line"></i>Lijn: snelheid</span><span>Historische metingen, geen live snelheid</span></div></div><div class="chart-speed-axis"><b>km/u</b><span id="chartSpeedMax">—</span><span id="chartSpeedMid">—</span><span id="chartSpeedMin">—</span></div></div>
+                  <div class="chart-point-details" id="chartPointDetails" hidden><strong id="chartPointHeading">Meetpuntsnelheden</strong><div id="chartPointList"></div></div>
+                </div>
+              </details>
+
+              <details class="detail-block" id="blockClosures">
+                <summary>Afsluitingen en omleiding</summary>
+                <div class="route-impact" id="routeImpact" aria-live="polite" hidden><div class="route-impact-heading"><span>Afsluitingen</span><strong id="routeImpactTitle">Afsluitingen op jouw traject</strong></div><p id="routeImpactSummary"></p><button class="route-details-toggle" id="toggleRouteDetails" type="button" hidden>Bekijk meldingen</button><div class="route-impact-list" id="routeImpactList" hidden></div></div>
+                <div class="route-alternative" id="routeAlternative" aria-live="polite" hidden><div class="route-alternative-icon">↗</div><div class="route-alternative-body"><span class="route-alternative-eyebrow">Omleiding</span><strong id="routeAlternativeTitle">Alternatieve route</strong><p id="routeAlternativeSummary"></p></div><div class="route-alternative-actions"><button class="route-alternative-toggle" id="toggleAlternativeRoute" type="button" hidden>Verberg omleiding op kaart</button><button class="route-alternative-later" id="chooseLaterDeparture" type="button" hidden>Plan na de afsluiting</button></div></div>
+              </details>
+
+              <details class="detail-block" id="blockAbout">
+                <summary>Over deze schatting</summary>
+                <div class="source-note" id="sourceNote">Gebaseerd op snelheidsmetingen uit 2022–2026. Dit is een historische verwachting, geen live verkeersinformatie.</div>
+                <p class="about-text">De reistijd met de auto komt van OpenRouteService. De verwachte drukte komt uit historische snelheidsmetingen (NDW, 2022–2026) op meetpunten langs je route, voor dezelfde weekdag en hetzelfde tijdstip. Er is geen live verkeersinformatie. Afsluitingen komen uit de planningsfeed van het NDW.</p>
+                <span class="forecast-chip" hidden><i></i> Historische meetdata · 2022–2026</span>
+              </details>
+            </section>
+          </div>
+
+          <section class="map-card" id="kaart" aria-label="Kaart van de reisroute">
+            <div class="map-canvas" id="mapCanvas">
+              <div class="map-grid"></div>
+              <div id="regionalMap" aria-label="Kaart met OpenStreetMap en route"></div>
+              <div class="route-status-label" id="routeMapStatus">Blauwe lijn toont de autoroute</div>
+              <svg class="region-map" viewBox="0 0 780 440" role="img" aria-label="Schematische kaart van de Drechtsteden">
+                <path class="water" d="M0 215 C82 192 103 230 166 219 C228 208 239 183 302 198 C358 212 379 256 440 248 C502 240 510 195 578 198 C646 201 681 235 780 210 L780 286 C705 305 658 275 596 282 C523 291 496 330 429 320 C352 309 328 268 267 270 C203 272 180 306 112 290 C66 279 40 278 0 296 Z"/>
+                <path class="road" d="M82 268 C166 242 202 232 274 237 S392 273 466 269 592 251 701 226"/>
+                <path class="route-line" id="routeLine" d="M194 246 C257 235 299 232 351 245 S444 270 500 264"/>
+              </svg>
+              <div class="map-legend"><span id="routeLegendItem"><i class="legend-route"></i> <span id="mapRouteLegendLabel">Jouw route</span></span><span id="endpointLegendItem" hidden><b class="legend-origin"></b><b class="legend-destination"></b> Vertrek en bestemming</span><span id="closureLegend" hidden><b class="legend-closure">!</b> Afsluiting</span><span id="detourLegend" hidden><i class="legend-detour"></i> Omleiding</span><span id="trafficLegend" hidden><i class="legend-calm"></i> Rustig <i class="legend-busier"></i> Drukker <i class="legend-busy"></i> Druk</span><span id="transitLegend" hidden><i class="legend-walk"></i> Lopen <i class="legend-ov"></i> OV</span><span id="voorbeeldLegend" hidden><i class="legend-walk"></i> Lopen <i class="legend-ov"></i> OV <i class="legend-deelfiets"></i> Deelfiets · voorbeeld, rechte lijnen</span><span id="chainLegend" hidden><i class="legend-walk"></i> Lopen <i class="legend-train"></i> Trein (indicatief)</span></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="insights-heading insights-only" id="inzichten"><h1>Inzichten</h1><p>Algemene drukte en geplande afsluitingen in de Drechtsteden, los van een specifieke reis.</p></div>
+
+        <section class="usage-section insights-only" id="gebruik" aria-label="Gebruik van de Reiswijzer">
+          <div class="usage-main">
+            <span class="usage-eyebrow">Samen slimmer reizen</span>
+            <strong class="usage-total" id="usageTotal">—</strong>
+            <p class="usage-lead" id="usageLead">reizen gepland met de Reiswijzer</p>
+          </div>
+          <div class="usage-stats">
+            <div><strong id="usageToday">—</strong><span>vandaag</span></div>
+            <div><strong id="usageWeek">—</strong><span>afgelopen 7 dagen</span></div>
+            <div><strong id="usageTop">—</strong><span>meest bekeken optie</span></div>
+          </div>
+          <div class="usage-trend"><span class="usage-trend-label">Geplande reizen, laatste 14 dagen</span><div class="usage-spark" id="usageSpark"></div></div>
+          <div class="usage-cta"><p id="usageCta"></p><a class="primary-button" href="#planner"><span>→</span> Plan je reis</a></div>
+          <small class="usage-note"><span id="usageSince"></span> We tellen alleen het aantal geplande reizen en welke opties worden bekeken: geen adressen en geen persoonsgegevens.</small>
+        </section>
+
+        <section class="demand-section insights-only" id="drukte" aria-label="Verwachte drukte per meetpunt">
+          <div class="demand-top"><div><h2>Wanneer is het druk?</h2><p class="demand-intro" id="demandIntro">Verwachte drukte per uur op een meetpunt. Standaard zie je het moment van nu; kies een uur of een andere dag.</p></div>
+            <label class="demand-select"><span class="field-label">Meetpunt</span><select id="demandSite" aria-label="Kies een meetpunt"><option>Forecast laden…</option></select></label>
+          </div>
+          <div class="demand-detail" id="demandDetail" aria-live="polite"></div>
+          <div class="demand-days" id="demandDays" aria-label="Kies een dag"></div>
+          <div class="demand-bars" id="demandBars" aria-label="Drukte per uur"></div>
+          <div class="demand-legend"><span>Rustig</span><i class="d0"></i><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i><span>Zeer druk</span></div>
+          <details class="demand-week"><summary>Hele week bekijken</summary><div class="demand-heatmap" id="demandHeatmap" role="grid" aria-label="Drukte per dag en uur"></div></details>
+          <div class="closures-source" id="demandSource">Bron: Smart Delta Drechtsteden-forecast op basis van verkeersintensiteit 2022–2026.</div>
+        </section>
+
+        <section class="closures-section insights-only" id="werkzaamheden" aria-label="Geplande wegafsluitingen">
+          <div class="alternatives-heading"><div><div class="eyebrow muted-eyebrow">NDW · DRECHTSTEDEN</div><h2>Afsluitingen komende 14 dagen</h2></div><span class="closures-updated" id="closuresUpdated">Meldingen ophalen…</span></div>
+          <div class="closures-search">
+            <div class="field-control address-field closures-search-field"><span class="input-icon" aria-hidden="true">⌕</span><input id="closuresPlace" placeholder="Zoek afsluitingen bij een adres, plaats of postcode" aria-label="Zoek afsluitingen bij een adres" autocomplete="off"><button class="locate-button" id="closuresLocate" type="button" title="Afsluitingen bij mijn locatie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Mijn locatie</span></button><button class="clear-location" id="closuresClear" type="button" aria-label="Wis zoekplek" title="Toon weer alle afsluitingen" hidden>×</button><div class="address-suggestions" id="closuresPlaceSuggestions"></div></div>
+            <div class="closures-radius" id="closuresRadius" role="group" aria-label="Afstand" hidden><span>Binnen</span><button type="button" data-km="2" aria-pressed="false">2 km</button><button type="button" data-km="5" aria-pressed="true">5 km</button><button type="button" data-km="10" aria-pressed="false">10 km</button></div>
+          </div>
+          <p class="closures-near-summary" id="closuresNearSummary" aria-live="polite" hidden></p>
+          <div class="closures-list" id="closuresList" aria-live="polite"><div class="closures-empty">Geplande afsluitingen worden geladen.</div></div>
+          <button class="closures-more" id="closuresMore" type="button" hidden>Toon alle meldingen</button>
+          <div class="closures-source">Bron: NDW-planningsfeed Wegwerkzaamheden en Evenementen. Meldingen kunnen wijzigen; controleer de bron vóór vertrek.</div>
+        </section>
+        <footer><span>© 2026 Reiswijzer Drechtsteden · Smart Delta Drechtsteden</span><span>Historische verwachting, geen live verkeer</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="route-provider.js?v=voorbeeld-20261201"></script>
+  <script src="app.js?v=voorbeeld2-20261201"></script>
+  <script src="voorbeeld-scenarios.js?v=5-20261201"></script>
+  <script src="voorbeeld-reizen.js?v=8-20261201"></script>
+  <script src="date-time-picker.js?v=2-20261110"></script>
+  <script src="usage-counter.js?v=2-20261110"></script>
+  <script src="week-view.js?v=voorbeeld2-20261201"></script>
+  <script src="tour.js?v=3-20261110"></script>
+  <script src="ask-ai-ui.js?v=2-20261116"></script>
+  <script src="demand-forecast.js?v=dag-20261109"></script>
+</body>
+</html>

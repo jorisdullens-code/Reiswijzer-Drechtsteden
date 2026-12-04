@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inloggen beheer · Reiswijzer Drechtsteden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=pw-20261110">
+  <link rel="stylesheet" href="data-import.css?v=sd-20261109">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html?nieuw=1" title="Naar het startscherm" aria-label="Smart Delta Drechtsteden startpagina">
+        <span class="brand-mark"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M4 10c7-7 13 7 21 0s13-7 19 0M4 20c7-7 13 7 21 0s13-7 19 0M4 30c7-7 13 7 21 0s13-7 19 0"/></svg></span>
+        <span class="brand-copy"><strong>Smart Delta</strong><strong>Drechtsteden</strong></span>
+      </a>
+      <nav class="top-nav" aria-label="Hoofdnavigatie">
+        <a href="index.html#planner">Plan je reis</a>
+        <a href="index.html#inzichten">Inzichten</a>
+        <a class="active" href="data.html">Data bijwerken</a>
+        <a href="voorbeelden.html">Voorbeeldreizen</a>
+        <a href="over.html">Over dit project</a>
+      </nav>
+
+    </header>
+
+    <main class="main-content">
+      <div class="page-wrap import-wrap">
+        <section class="import-card login-card" aria-labelledby="loginTitle">
+          <span class="login-lock" aria-hidden="true">🔒</span>
+          <div class="eyebrow muted-eyebrow">ALLEEN VOOR BEHEERDERS</div>
+          <h1 id="loginTitle">Inloggen om data bij te werken</h1>
+          <p>Op deze pagina kun je nieuwe verkeersdata van de opdrachtgever importeren. Daarvoor is het beheerderswachtwoord nodig.</p>
+          <form id="loginForm" novalidate>
+            <label class="login-field"><span class="field-label">WACHTWOORD</span>
+              <input id="password" type="password" autocomplete="current-password" required autofocus>
+            </label>
+            <p class="login-error" id="loginError" role="alert" hidden></p>
+            <button class="primary-button import-button" id="loginButton" type="submit"><span>→</span> Inloggen</button>
+          </form>
+          <a class="login-back" href="index.html">← Terug naar de reisplanner</a>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script>
+    (() => {
+      const form = document.querySelector('#loginForm');
+      const input = document.querySelector('#password');
+      const error = document.querySelector('#loginError');
+      const button = document.querySelector('#loginButton');
+      const showError = (message) => { error.textContent = message; error.hidden = false; };
+
+      fetch('/api/admin/session').then((r) => r.json()).then((session) => {
+        if (session.loggedIn) location.replace('data.html');
+        else if (!session.configured) { showError('Er is nog geen beheerderswachtwoord ingesteld. Voer op de server “node set-admin-password.js” uit.'); button.disabled = true; }
+      }).catch(() => showError('De server is niet bereikbaar.'));
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        error.hidden = true;
+        if (!input.value) return showError('Vul het wachtwoord in.');
+        button.disabled = true;
+        try {
+          const response = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: input.value }) });
+          const body = await response.json();
+          if (response.ok) return location.replace('data.html');
+          showError(body.error || 'Inloggen is mislukt.');
+          input.value = '';
+          input.focus();
+        } catch {
+          showError('De server is niet bereikbaar.');
+        } finally {
+          button.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

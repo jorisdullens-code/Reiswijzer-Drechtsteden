@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voorbeeldreizen · Reiswijzer Drechtsteden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=voorbeeld2-20261201">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="voorbeelden.css?v=5-20261201">
+</head>
+<body class="vb-body">
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html?nieuw=1" title="Naar het startscherm" aria-label="Smart Delta Drechtsteden startpagina">
+        <span class="brand-mark"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M4 10c7-7 13 7 21 0s13-7 19 0M4 20c7-7 13 7 21 0s13-7 19 0M4 30c7-7 13 7 21 0s13-7 19 0"/></svg></span>
+        <span class="brand-copy"><strong>Smart Delta</strong><strong>Drechtsteden</strong></span>
+      </a>
+      <nav class="top-nav" aria-label="Hoofdnavigatie">
+        <a href="index.html#planner">Plan je reis</a>
+        <a href="index.html#inzichten">Inzichten</a>
+        <a href="data.html">Data bijwerken</a>
+        <a class="active" href="voorbeelden.html">Voorbeeldreizen</a>
+        <a href="over.html">Over dit project</a>
+      </nav>
+    </header>
+
+    <main class="vb-main">
+      <div class="vb-intro">
+        <div>
+          <h1>Voorbeeldreizen</h1>
+          <p>Zo ziet de Reiswijzer eruit als er naast de auto ook data is voor OV, waterbus, P+R en deelfiets. Kies een van de drie voorbeelden: je ziet dan de gewone reisplanner met de extra opties erbij.</p>
+        </div>
+      </div>
+      <p class="voorbeeld-banner"><b>Voorbeelddata</b> Alles op deze pagina komt uit een dummydataset van het projectteam. Lijnnummers, vertrektijden, aantallen deelfietsen en werknemers zijn verzonnen of bij benadering. Gebruik deze reizen niet om echt te reizen; daarvoor is <a href="index.html?nieuw=1">Plan je reis</a>.</p>
+
+      <section class="vb-scenarios" id="vbScenarios" aria-label="Kies een voorbeeldtraject"></section>
+
+      <button type="button" class="vb-toggle" id="vbToggle" aria-expanded="false" aria-controls="vbAll"><span id="vbToggleText">Toon alle trajecten uit de dummydata</span><b aria-hidden="true">▾</b></button>
+      <div class="vb-all" id="vbAll" hidden>
+      <p class="vb-subtext">Alle trajecten uit de dataset los bekeken, met de punten op de kaart.</p>
+      <div class="vb-layout">
+        <section class="vb-panel journey-panel" aria-label="Voorbeeldtrajecten">
+          <div id="vbListView">
+            <div class="vb-filters" id="vbFilters" role="group" aria-label="Kies een soort reis"></div>
+            <div class="vb-list" id="vbList"></div>
+          </div>
+          <div id="vbDetailView" hidden>
+            <button class="detail-back" id="vbBack" type="button">← Alle voorbeeldreizen</button>
+            <div class="vb-detail-head">
+              <div><h2 id="vbTitle"></h2><span class="detail-when" id="vbWhen"></span></div>
+              <strong class="detail-duration" id="vbDuration"></strong>
+            </div>
+            <p class="voorbeeld-banner detail"><b>Voorbeelddata</b> Deze reis komt uit een dummydataset, niet uit een echte dienstregeling.</p>
+            <p class="vb-text" id="vbText"></p>
+            <div class="park-panel voorbeeld-panel">
+              <div class="park-panel-heading"><strong id="vbChainTitle">Je reis</strong><span class="park-prototype demo">Voorbeelddata</span></div>
+              <div class="chain-bar" id="vbBar"></div>
+              <ol class="chain-steps" id="vbSteps"></ol>
+              <div class="voorbeeld-extra" id="vbExtra"></div>
+              <div class="vb-links" id="vbLinks"></div>
+            </div>
+          </div>
+        </section>
+        <section class="vb-map-card" aria-label="Kaart">
+          <div class="vb-map" id="vbMap"></div>
+          <div class="vb-legend" id="vbLegend"></div>
+        </section>
+      </div>
+      <small class="vb-source" id="vbSource"></small>
+      </div>
+    </main>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="voorbeeld-scenarios.js?v=5-20261201"></script>
+  <script src="voorbeelden.js?v=5-20261201"></script>
+</body>
+</html>

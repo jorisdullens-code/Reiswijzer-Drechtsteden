@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Over dit project · Reiswijzer Drechtsteden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=pw-20261110">
+  <link rel="stylesheet" href="over.css?v=sd-20261109">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html?nieuw=1" title="Naar het startscherm" aria-label="Smart Delta Drechtsteden startpagina">
+        <span class="brand-mark"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M4 10c7-7 13 7 21 0s13-7 19 0M4 20c7-7 13 7 21 0s13-7 19 0M4 30c7-7 13 7 21 0s13-7 19 0"/></svg></span>
+        <span class="brand-copy"><strong>Smart Delta</strong><strong>Drechtsteden</strong></span>
+      </a>
+      <nav class="top-nav" aria-label="Hoofdnavigatie">
+        <a href="index.html#planner">Plan je reis</a>
+        <a href="index.html#inzichten">Inzichten</a>
+        <a href="data.html">Data bijwerken</a>
+        <a href="voorbeelden.html">Voorbeeldreizen</a>
+        <a class="active" href="over.html">Over dit project</a>
+      </nav>
+
+    </header>
+
+    <main class="main-content">
+      <div class="page-wrap over-wrap">
+
+        <section class="over-hero">
+          <div class="eyebrow muted-eyebrow">OVER DIT PROJECT</div>
+          <h1>Slimmer reizen in de Drechtsteden</h1>
+          <!-- TODO: vul de naam van de minor en de onderwijsinstelling in -->
+          <p class="over-lead">De Reiswijzer Drechtsteden is gemaakt door vier studenten van de minor <strong>[naam minor]</strong> aan <strong>[onderwijsinstelling]</strong>, in opdracht van <strong>Smart Delta Drechtsteden</strong>.</p>
+        </section>
+
+        <section class="over-card over-story">
+          <div>
+            <h2>Wat doen we in deze minor?</h2>
+            <p>Op de A15, de A16 en de N3 rond Dordrecht, Zwijndrecht, Papendrecht en Sliedrecht staat in de spits vaak veel verkeer. Toch weten weggebruikers vooraf meestal niet wanneer het druk wordt en of een ander moment of vervoermiddel beter uitkomt.</p>
+            <p>In deze minor zoeken we uit hoe verkeersdata reizigers kan helpen om <strong>vooruit te plannen</strong>. We gebruiken de meetgegevens die de opdrachtgever heeft aangeleverd, maken die schoon en rekenen ze om naar een verwachting van de drukte per uur. Die verwachting staat in deze website. Daar zie je per weekdag en tijdstip hoe druk het gewoonlijk is, hoeveel extra reistijd je kunt verwachten en welke afsluitingen er gepland zijn. Je ziet ook welke alternatieven er zijn, zoals OV, de fiets of P+R.</p>
+          </div>
+          <ul class="over-facts" aria-label="Het project in cijfers">
+            <li><b>22</b><span>meetpunten op A15, A16 en N3</span></li>
+            <li><b>2022–2026</b><span>verkeersmetingen</span></li>
+            <li><b>±900.000</b><span>uurwaarden verwerkt</span></li>
+            <li><b>7 × 24</b><span>uren per week voorspeld</span></li>
+          </ul>
+        </section>
+
+        <section class="over-steps" aria-label="Zo werkt de reiswijzer">
+          <article class="over-card"><span class="step-number">1</span><h3>Data</h3><p>De opdrachtgever levert per kwartier gemeten intensiteit en snelheid. Ontbrekende metingen, afwijkende kwartieren en dubbele tellingen filteren we eruit.</p></article>
+          <article class="over-card"><span class="step-number">2</span><h3>Voorspelling</h3><p>Per meetpunt berekenen we de gewone drukte voor elk uur van de week. Recente weken tellen zwaarder mee en we corrigeren voor de groei van het verkeer. De gemiddelde afwijking is ongeveer 15%.</p></article>
+          <article class="over-card"><span class="step-number">3</span><h3>Reisplanner</h3><p>De website koppelt die verwachting aan jouw route. Je ziet wanneer je beter kunt vertrekken en welke werkzaamheden je tegenkomt. Nieuwe data kan de opdrachtgever zelf importeren.</p></article>
+        </section>
+
+        <section class="over-team" aria-labelledby="teamTitle">
+          <div class="eyebrow muted-eyebrow">HET TEAM</div>
+          <h2 id="teamTitle">Wie zijn wij?</h2>
+          <div class="team-grid" id="teamGrid"></div>
+        </section>
+
+        <footer><span>© 2026 Reiswijzer Drechtsteden</span><span>Gebouwd voor reizen in de regio</span><a href="index.html">← Terug naar de reisplanner</a></footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Teamleden: pas hier naam, studie, tekst en foto aan.
+    // Zet de foto's in de map team/ (vierkant, bijvoorbeeld 400×400 px, .jpg) met de bestandsnaam hieronder.
+    // Zonder foto worden de initialen getoond. Een lege studie of tekst wordt niet getoond.
+    const TEAM = [
+      { name: 'Joris Dullens', role: 'Bedrijfskunde', bio: '', photo: 'team/joris.jpg' },
+      { name: 'Mik van Vuuren', role: '', bio: '', photo: 'team/mik.jpg' },
+      { name: 'Youssef el Youzghi', role: '', bio: '', photo: 'team/youssef.jpg' },
+      { name: 'Jari van den Boogaart', role: '', bio: '', photo: 'team/jari.jpg' },
+    ];
+
+    const initials = (name) => name.startsWith('[') ? '👤' : name.split(/\s+/).filter((part) => /^[A-ZÀ-Ý]/.test(part)).map((part) => part[0]).slice(0, 2).join('') || '?';
+    const grid = document.querySelector('#teamGrid');
+    for (const member of TEAM) {
+      const card = document.createElement('article');
+      card.className = 'team-card';
+      const avatar = document.createElement('div');
+      avatar.className = 'team-avatar';
+      avatar.textContent = initials(member.name);
+      if (member.photo) {
+        const img = new Image();
+        img.alt = `Profielfoto van ${member.name}`;
+        img.onload = () => { avatar.textContent = ''; avatar.appendChild(img); avatar.classList.add('has-photo'); };
+        img.src = member.photo;
+      }
+      const name = document.createElement('h3'); name.textContent = member.name;
+      const role = document.createElement('span'); role.className = 'team-role'; role.textContent = member.role;
+      const bio = document.createElement('p'); bio.textContent = member.bio;
+      card.append(avatar, name);
+      if (member.role) card.append(role);
+      if (member.bio) card.append(bio);
+      grid.append(card);
+    }
+  </script>
+</body>
+</html>

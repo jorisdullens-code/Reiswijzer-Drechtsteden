@@ -1,0 +1,18 @@
+.env
+Reiswijzer-Drechtsteden.zip
+.venv/
+__pycache__/
+# Werkbestanden van het forecastmodel (groot of lokaal); de forecast zelf wordt wel bewaard.
+forecast/uploads/
+forecast/history_hourly.csv.gz
+forecast/imports.json
+# Gebruikstelling van de draaiende site (lokaal)
+data/gebruik.json
+
+# OpenTripPlanner: Java, programma, kaart, dienstregeling en graaf zijn groot en opnieuw te downloaden of te bouwen
+otp/jdk-*/
+otp/*.jar
+otp/*.log
+otp/data/*.pbf
+otp/data/*.zip
+otp/data/graph.obj
