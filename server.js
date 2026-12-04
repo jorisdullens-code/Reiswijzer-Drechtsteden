@@ -1215,7 +1215,7 @@ async function handle(request, response) {
 readLocalEnvironment();
 prTrain.loadDataset();
 http.createServer((request, response) => { void handle(request, response); })
-  .listen(PORT, '127.0.0.1', () => {
+  .listen(PORT, process.env.HOST || '127.0.0.1', () => {
     console.log(`Reiswijzer draait op http://127.0.0.1:${PORT}`);
     console.log(`P+R + trein: ${prTrain.prototypeEnabled() ? `${prTrain.summary().connectionCount} verbindingen (prototype)` : 'uitgeschakeld'} · OV-provider ingesteld: ${prTrain.ovProviderStatus().configured ? 'ja' : 'nee'}`);
   });
